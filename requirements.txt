@@ -1,0 +1,13 @@
+fastapi
+uvicorn[standard]
+scikit-learn
+joblib
+numpy
+pydantic
+pytest
+psycopg[binary]
+paho-mqtt
+skl2onnx
+onnxruntime
+coverage
+pyyaml

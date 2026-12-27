@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 300" font-family="Segoe UI,Arial,sans-serif">
+<rect width="980" height="300" fill="#0a1220"/>
+<text x="24" y="34" fill="#e6eef8" font-size="19" font-weight="700">NAUTILUS EDGE — system architecture (simulation build)</text>
+<g font-size="13" text-anchor="middle">
+<rect x="20" y="90" width="130" height="64" rx="10" fill="#111c2e" stroke="#22d3ee"/><text x="85" y="118" fill="#e6eef8">Virtual sensors</text><text x="85" y="138" fill="#8aa0b8">fault injection</text>
+<rect x="185" y="90" width="130" height="64" rx="10" fill="#111c2e" stroke="#22d3ee"/><text x="250" y="118" fill="#e6eef8">Firmware core</text><text x="250" y="138" fill="#8aa0b8">HAL · health score</text>
+<rect x="350" y="90" width="130" height="64" rx="10" fill="#111c2e" stroke="#4ade80"/><text x="415" y="118" fill="#e6eef8">Linux gateway</text><text x="415" y="138" fill="#8aa0b8">SQLite buffer</text>
+<rect x="515" y="90" width="130" height="64" rx="10" fill="#111c2e" stroke="#fbbf24"/><text x="580" y="118" fill="#e6eef8">Edge AI</text><text x="580" y="138" fill="#8aa0b8">C · ONNX exported</text>
+<rect x="680" y="90" width="130" height="64" rx="10" fill="#111c2e" stroke="#a78bfa"/><text x="745" y="118" fill="#e6eef8">FastAPI</text><text x="745" y="138" fill="#8aa0b8">advisory only</text>
+<rect x="845" y="90" width="115" height="64" rx="10" fill="#111c2e" stroke="#fb923c"/><text x="902" y="118" fill="#e6eef8">React console</text><text x="902" y="138" fill="#8aa0b8">14 pages</text>
+</g>
+<g stroke="#22d3ee" stroke-width="2"><line x1="150" y1="122" x2="185" y2="122"/><line x1="315" y1="122" x2="350" y2="122"/><line x1="480" y1="122" x2="515" y2="122"/><line x1="645" y1="122" x2="680" y2="122"/><line x1="810" y1="122" x2="845" y2="122"/></g>
+<text x="24" y="210" fill="#8aa0b8" font-size="12">Protocols: Modbus RTU/TCP · CAN arbitration · UART/SPI/I2C emulators · MQTT (sim + paho)</text>
+<text x="24" y="232" fill="#8aa0b8" font-size="12">Digital twin: marine engine · aux motor · cooling pump · propulsion train</text>
+<text x="24" y="254" fill="#fbbf24" font-size="12">Status: simulated &amp; software-tested — NOT physically validated. Advisory monitoring only.</text>
+</svg>

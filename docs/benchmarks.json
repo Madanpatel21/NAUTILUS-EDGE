@@ -1,0 +1,12 @@
+{
+  "gateway": {
+    "gateway_samples": 800,
+    "seconds": 0.024,
+    "samples_per_s": 33164
+  },
+  "c_sim": {
+    "c_sim_steps": 200000,
+    "seconds": 0.339,
+    "steps_per_s": 590683
+  }
+}

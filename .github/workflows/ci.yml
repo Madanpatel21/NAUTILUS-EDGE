@@ -1,0 +1,32 @@
+name: CI
+on: [push, pull_request]
+jobs:
+  firmware:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: cmake -S firmware -B firmware/build -DNAU_SANITIZE=ON && cmake --build firmware/build -j4 && ctest --test-dir firmware/build --output-on-failure
+      - name: HAL stub compile-check (STM32/ESP32 layers)
+        run: |
+          gcc -std=c11 -Wall -Wextra -I firmware/include -c firmware/targets/stm32/hal_stm32.c -o /tmp/hal_stm32.o
+          gcc -std=c11 -Wall -Wextra -I firmware/include -c firmware/targets/esp32/hal_esp32.c -o /tmp/hal_esp32.o
+  python:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.12'}
+      - run: pip install -r requirements.txt coverage
+      - run: PYTHONPATH=protocols:twin:gateway:ai:backend:security python -m pytest protocols/tests twin/tests ai/tests gateway/tests backend/tests security/test_security.py -q
+      - name: Validate docker-compose YAML
+        run: python -c "import yaml,sys; d=yaml.safe_load(open('deployment/docker-compose.yml')); assert {'postgres','mosquitto','backend','frontend'} <= set(d['services']); print('compose ok')" || pip install pyyaml && python -c "import yaml; d=yaml.safe_load(open('deployment/docker-compose.yml')); assert {'postgres','mosquitto','backend','frontend'} <= set(d['services']); print('compose ok')"
+      - name: Secret-scan (fail on obvious credentials)
+        run: |
+          ! grep -RInE "(AKIA[0-9A-Z]{16}|BEGIN (RSA|EC) PRIVATE KEY|ghp_[A-Za-z0-9]{20,}|password\s*=\s*['\"][^'\"]+)" --exclude-dir=node_modules --exclude-dir=.git --exclude-dir=build --exclude-dir=build-san . || { echo "possible secret found"; exit 1; }
+  frontend:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: {node-version: '20'}
+      - run: cd frontend && npm install --no-audit && npm run build

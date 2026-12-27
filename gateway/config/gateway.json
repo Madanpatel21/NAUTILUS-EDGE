@@ -1,0 +1,9 @@
+{
+  "gateway_id": "GW-EDGE-01",
+  "mode": "simulation",
+  "poll_interval_s": 1.0,
+  "watchdog_timeout_s": 5.0,
+  "buffer": {"type": "sqlite", "max_rows": 500000, "store_and_forward": true},
+  "uplink": {"protocol": "MQTT (in-process sim; swap to TLS MQTT on hardware)", "topic_prefix": "nautilus/edge/GW-EDGE-01"},
+  "devices": ["ME-01", "AUX-MTR-02", "CW-PUMP-03", "PROP-04"]
+}

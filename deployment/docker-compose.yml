@@ -1,0 +1,23 @@
+# NAUTILUS EDGE — local deployment stack (simulation build).
+# Validate: docker compose -f deployment/docker-compose.yml config
+# Run:      docker compose -f deployment/docker-compose.yml up --build
+services:
+  postgres:
+    image: postgres:16-alpine
+    environment: {POSTGRES_USER: nautilus, POSTGRES_PASSWORD: "${DB_PASS:-changeme-local-only}", POSTGRES_DB: nautilus}
+    volumes: ["pgdata:/var/lib/postgresql/data"]
+    ports: ["5432:5432"]
+  mosquitto:
+    image: eclipse-mosquitto:2
+    volumes: ["./mosquitto.conf:/mosquitto/config/mosquitto.conf:ro"]
+    ports: ["1883:1883"]
+  backend:
+    build: {context: .., dockerfile: deployment/Dockerfile.backend}
+    environment: {NAUTILUS_DB_URL: "postgresql://nautilus:${DB_PASS:-changeme-local-only}@postgres:5432/nautilus"}
+    ports: ["8000:8000"]
+    depends_on: [postgres, mosquitto]
+  frontend:
+    build: {context: .., dockerfile: deployment/Dockerfile.frontend}
+    ports: ["5173:80"]
+    depends_on: [backend]
+volumes: {pgdata: {}}

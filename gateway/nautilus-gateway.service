@@ -1,0 +1,15 @@
+# Install on a Linux gateway: copy to /etc/systemd/system/ and adjust paths/user.
+# Template only — not installed in simulation.
+[Unit]
+Description=NAUTILUS EDGE gateway (simulation build)
+After=network.target
+[Service]
+Type=simple
+# User=nautilus
+# WorkingDirectory=/opt/nautilus-edge
+# ExecStart=/usr/bin/python3 -m nautilus_gateway.service
+# Restart=on-failure
+# NoNewPrivileges=true
+# ProtectSystem=strict
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,12 @@
+ref,part,candidate_mpn,interface,qty,notes
+U1,MCU STM32F7/H7-class,NUCLEO-F767ZI(devboard first),SWD/FDCAN,1,"Dev board first; custom PCB later — verify pinout"
+U2,MCU ESP32-WROOM-32,ESP32-DevKitC,SPI/I2C/UART,1,"Dev board first"
+U3,CAN FD transceiver,SN65HVD230,CAN,1,120ohm term jumper
+U4,Accel,ADXL345,I2C/SPI,1,vibration RMS
+U5,Temp sensor,TMP117,I2C,1,"±0.1C class"
+U6,Current shunt amp,INA226,I2C,1,"bus V/I/power"
+U7,Pressure,4-20mA transmitter + 250ohm shunt,ADC,1,"marine-rated candidate — verify"
+U8,USB-UART,CP2102N,UART/SWD,1,debug console
+J1,Power inlet,24V terminal block,24V,1,fuse + TVS + reverse FET
+U9,DC-DC 24to5,isolated module candidate,,1,"verify isolation rating"
+U10,LDO 5to3.3,AP2112,,1,3.3V domain

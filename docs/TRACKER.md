@@ -1,0 +1,30 @@
+# Implementation tracker (living document — updated each cycle)
+Status key: ✅ done+tested · 🟡 simulated/partial · ⏳ planned · ⛔ lacks external test (see BLOCKERS.md)
+
+| Area | Status | Evidence |
+|---|---|---|
+| C firmware core + POSIX HAL | ✅ | CTest 13/13, ASan+UBSan clean |
+| STM32/ESP32 HAL layers | 🟡 stubs compile, hardware fills TODO | `firmware/targets/*/hal_*.c` |
+| RTOS task model + POSIX sim | ✅ | `nautilus_rtos_sim`: normal 100/100 frames; stall → supervisor reset = 1 (CTest) |
+| Virtual sensors + fault injection | ✅ | firmware + twin modes |
+| Protocols (Modbus/CAN/UART/SPI/I2C/MQTT sim) | ✅ | pytest |
+| Real MQTT adapter (paho) | 🟡 code + offline tests; live publish untested w/o broker | B4 |
+| Linux gateway sim | ✅ | SQLite buffering, watchdog kicks |
+| Digital twin | ✅ | 4 assets, wear/alarms/efficiency |
+| Edge AI (desktop) | ✅ | metrics.json (synthetic) |
+| Edge export: C inference | ✅ | parity 100% (n=500), 0.322 µs/sample host x86 |
+| Edge export: ONNX | ✅ | parity 100%, 68,966 bytes |
+| Int8 quantization | ⏳ | documented next step in ai/edge_model |
+| Backend FastAPI | ✅ | TestClient + live curl |
+| Persistence SQLite→Postgres | 🟡 SQLite ✅ tested; Postgres ⛔ no server | B3 |
+| Frontend 14 pages | ✅ | production build clean |
+| Security RBAC/signing/audit | ✅ (simulation-grade crypto) | pytest incl. tamper test |
+| Docker deployment | 🟡 YAML validated; run blocked (no daemon) | B2 |
+| KiCad PCB | 🟡 design package drafted; layout gated | B5 |
+| CI (GitHub Actions) | ✅ workflow committed | `.github/workflows/ci.yml` |
+| Coverage | ✅ measured 86.2% weighted source | docs/coverage.json |
+| Benchmarks | ✅ measured | docs/benchmarks.json |
+| GitHub remote push | ⛔ needs maintainer credentials | B9 |
+
+## Release status
+v0.9.0-sim: **software-complete simulation release**. Not hardware-validated. See ACCEPTANCE_REPORT.

@@ -1,0 +1,2 @@
+# KiCad project (nautilus-edge.kicad_pro to be created in KiCad 8+)
+Status: schematic architecture + BOM + pin mapping drafted (`../docs/`, `../bom/`). Layout intentionally NOT claimed complete: create the project, place U1-U10 per BOM, run ERC, then layout with 24V power pour separated from analog, CAN diff-pair routing, and DRC. Export Gerbers + 3D STEP only after DRC clean. This is an engineering-review gate, not a formality.
