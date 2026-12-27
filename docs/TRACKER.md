@@ -29,5 +29,7 @@ Status key: ✅ done+tested · 🟡 simulated/partial · ⏳ planned · ⛔ lack
 | Benchmarks | ✅ measured | docs/benchmarks.json |
 | GitHub remote push | ⛔ needs maintainer credentials | B9 |
 
+| Roadmap H1/H2/H3 proposals | ⏳ planned (nothing implemented yet) | Int8 quant, J1939/NMEA 2000, OPC UA + Sparkplug B, signed OTA sim, physics twin v2, TSDB/OTel, offline LLM copilot demo, Zephyr/QEMU CI, IACS E26/E27 mapping — see `docs/ROADMAP.md` |
+
 ## Release status
 v0.9.0-sim: **software-complete simulation release**. Not hardware-validated. See ACCEPTANCE_REPORT.

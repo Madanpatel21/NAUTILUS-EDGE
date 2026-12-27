@@ -1,0 +1,106 @@
+# NAUTILUS EDGE — Roadmap: updated implementations & future technologies
+
+> **Status: proposals only.** Nothing in this document is implemented yet unless it says ✅.
+> All items remain **advisory monitoring/diagnostics only** — no autonomous machinery control.
+> Everything in Horizon 1 is buildable today in the existing simulation stack (no hardware needed).
+
+## Recommended sequence (highest value first)
+
+| # | Item | Horizon | Why first |
+|---|------|---------|-----------|
+| 1 | Int8 quantization of the edge forest (+ TFLite Micro export option) | H1 | Already tracked ⏳ — finishes the TinyML story; forest is 1,866 nodes today, too big for small MCUs |
+| 2 | Marine protocol pack: **SAE J1939 + NMEA 2000** simulators | H1 | Real marine engines speak J1939/NMEA 2000, not generic CAN — this makes the twin credible to a marine engineer |
+| 3 | **OPC UA + MQTT Sparkplug B** gateway uplink (Unified Namespace) | H1 | The modern plant/fleet integration standard; replaces ad-hoc MQTT topics with payloads + birth/death certificates |
+| 4 | **Signed OTA + fleet management** sim (A/B partitions, rollback, cert expiry) | H1 | Pairs with the existing HMAC/security module; ships can't be physically visited to update firmware |
+| 5 | Physics-based engine sim v2 + hybrid twin (propeller law, fuel/CII estimator) | H1 | Upgrades synthetic data from random-walk to physics; adds EU MRV / FuelEU / IMO CII reporting estimates |
+| 6 | Time-series DB adapter (TimescaleDB/QuestDB) + OpenTelemetry | H1/H2 | SQLite won't scale to fleet data; OTel gives tracing across gateway→backend→frontend |
+| 7 | Offline **LLM maintenance copilot** demo (RAG over manuals, local quantized model) | H1/H2 | Advisory-only diagnostic assistant; must run fully offline on the gateway (no cloud API) |
+| 8 | **Zephyr RTOS `native_posix` + QEMU/Renode ARM emulation in CI** | H2 | First pre-hardware validation: same firmware on emulated STM32 before boards exist |
+
+---
+
+## Horizon 1 — Updated implementations (buildable now, simulation-first)
+
+### Firmware / edge platform
+- **Int8 quantization** of the exported forest (per-tree weight quantization, accuracy-delta report vs FP32 parity). *Plugs into: `edge_model/` exporters.* Effort: S
+- **Zephyr RTOS target** alongside POSIX sim (`native_posix` build in CI, then STM32/ESP32 board support). Modern, secure, multi-vendor vs hand-rolled stubs. *Plugs into: `firmware/targets/`.* Effort: M
+- **Rust safety-adjacent modules** — rewrite protocol parsers (Modbus/CAN frame decode) in Rust: memory-safe parsing of untrusted bus data is the #1 firmware bug class. *Plugs into: `protocols/` as a compiled helper or examples.* Effort: M
+- **OTA update simulation**: signed bundles (reuse `security.py` HMAC manifests), A/B slot sim, version rollback, failed-update recovery tests in the RTOS sim. Effort: S–M
+- **Watchdog + brownout/power-fail handling** in RTOS sim (24 V marine supplies dip during starter cranking — a real-world edge case). Effort: S
+
+### Protocols / interoperability
+- **SAE J1939** (engine ECU standard on CAN: RPM, boost, coolant, oil pressure PGNs) + **NMEA 2000** (IEC 61162-3 PGNs on CAN FD-capable buses) simulators feeding the twin. Effort: M
+- **OPC UA server** (asyncua) on the gateway with a proper information model (machinery objects per OPC 30000-series style naming), plus **Sparkplug B** MQTT payloads with NBIRTH/DBIRTH certificates. Effort: M
+- **CAN XL / CAN FD** frame extensions in the bus sim (larger data fields for modern ECUs). Effort: S
+- **Modbus TCP + OPC UA PubSub** variants next to existing Modbus RTU sim. Effort: S
+
+### Digital twin / data
+- **Physics-based engine model v2**: mean-value diesel model + propeller cubic law (P ∝ n³) replacing the current random-walk synthetic generator; domain-randomized training data. *Plugs into: `twin/` + `ai/train.py`.* Effort: M–L
+- **ISO 23247-conformant twin entities** + **Asset Administration Shell (AAS)** JSON export per asset — the emerging interchange standard for twins. Effort: S
+- **Hybrid twin**: first-principles model + ML residual correction (physics-informed), with uncertainty bands (conformal prediction) instead of point estimates. Effort: M
+- **VDR-style data recorder**: tamper-evident ring-buffer "black box" export (voyage/maintenance forensics). Effort: S
+- **Fuel / emissions / CII estimator**: CO₂, NOx-class estimates, Carbon Intensity Indicator — advisory reporting for EU MRV / FuelEU Maritime / IMO DCS. Effort: M
+
+### Edge AI / analytics
+- **Anomaly-detection models** (LSTM/TCN autoencoder) next to the classifier; **SHAP explanations** surfaced in the UI ("why did health drop?"). Effort: M
+- **Time-series foundation models** (e.g. Chronos/TimesFM class) evaluated zero-shot as an offline benchmark track — watchlist item, see H3.
+- **Drift + data-quality monitors** already partially present; add per-sensor validity windows (frozen/stuck sensor detection per ISO 13373 practice). Effort: S
+- **Federated-learning simulation**: multiple virtual vessels train locally, aggregate model updates at shore — no raw data leaves the ship. Effort: M
+
+### Backend / gateway / platform
+- **TimescaleDB or QuestDB adapter** behind the existing store interface (SQLite stays default), with retention/downsampling policies. *Plugs into: `backend/persistence.py`.* Effort: M
+- **NATS JetStream or Redpanda** streaming between gateway and backend (local-first, store-and-forward semantics kept). Effort: M
+- **OpenTelemetry** traces/metrics (gateway → backend → frontend) + Prometheus-format `/metrics`. Effort: S–M
+- **Fleet/device management**: provisioning flow, per-device X.509 identity (simulated TPM/secure-element), certificate expiry alerts page. Effort: M
+- **gRPC or tRPC-style typed API** for the frontend (replace ad-hoc JSON) — optional, only if polling pain appears. Effort: M
+
+### Frontend / UX
+- **WebSocket live streaming** (replace polling) with a visible connection-state badge; reconnect/backfill handling. Effort: S–M
+- **3D engine-room twin view** (reuse the PCB-3D Three.js pipeline): clickable machinery with live overlays — training-safe visualisation, not control. Effort: L
+- **PWA offline mode** + **i18n** (multinational crews) + crew-role simplified views. Effort: M
+- **AR maintenance overlay (mock)**: camera view with twin-anchored hints — demo-only until hardware; see H3.
+
+### Security / compliance-by-design
+- **IACS UR E26/E27 cyber-resilience mapping**: ship/onboard-system cyber requirements turned into explicit controls + evidence checklist pages. Effort: S–M (docs + checks)
+- **Protocol-parser fuzzing** (libFuzzer/AFL harness in CI) for Modbus/CAN/J1939 decoders. Effort: M
+- **SBOM (CycloneDX) generation** + SLSA-style build provenance in CI; `cppcheck`/`clang-tidy` CI jobs (B8). Effort: S
+- **Secure-element device identity** (ATECC608-class part already procurable): challenge-response in sim now, silicon later. Effort: S (sim) + BOM +1 chip
+
+---
+
+## Horizon 2 — Pre-hardware upgrades (needs target toolchains / boards to fully validate)
+
+- **Real STM32H7 + ESP32 bring-up** per BOM: CubeIDE/ESP-IDF HAL fills, SWD-flashed firmware, sensor calibration runs (B1). Replace CP2102N (EOL) with FT232RL-class bridge on the PCB spin.
+- **KiCad layout → ERC/DRC → fab** (B5), then **HIL (hardware-in-the-loop)** testing: real node + simulated engine signals injected on CAN/J1939.
+- **Measured edge-AI latency/RAM** on target (DWT cycle counter) to replace host-only numbers (B6).
+- **Containerised gateway on K3s-lite** for the Linux node (vs plain systemd), if fleet OTA of gateway services is needed.
+- **Private-network backhaul demo**: ship-to-shore sync via port Wi-Fi / 4G with store-and-forward proof (B4 MQTT live test rides along).
+
+## Horizon 3 — Future technologies watchlist (R&D tracks, not commitments)
+
+| Technology | Marine-edge relevance | Maturity note |
+|---|---|---|
+| **Time-series foundation models** (Chronos, TimesFM, Moirai-class) | Zero-shot anomaly/forecast on new engine types without retraining | Fast-moving; evaluate offline, distil/quantize before any edge claim |
+| **Local LLM copilots** (quantized open models, RAG over engine manuals) | "Why is turbo temperature trending up?" answered from the manual + twin state, fully offline | Advisory only; guardrails + citations required; never a control input |
+| **Physics-informed neural networks (PINNs)** | Hybrid twins that respect thermodynamics and extrapolate safely | Research-grade; promising for propeller/engine curves |
+| **TSN (802.1Qbv/CAS) + CAN XL + 10BASE-T1S Ethernet** | Deterministic shipboard networks; single-pair Ethernet to sensors | Standardising in marine; adopt at PCB respin, not now |
+| **OPC UA over TSN / PubSub (UDP)** | Shipyard-grade deterministic semantics to shore systems | Watch OPC Foundation marine profiles |
+| **Wireless MEMS sensors + energy harvesting** (BLE/Wiegand, vibration-powered) | Retrofit sensing without 200 m cable runs in engine rooms | Products exist; battery/harvest budgets still tight |
+| **Acoustic emission + online oil-debris/quality sensors** | Earliest bearing/combustion fault signals — beyond vibration RMS | Niche but proven in wind turbines; marine trials ongoing industry-wide |
+| **Fibre-optic sensing (FBG)** | Strain/temperature in EMI-harsh, explosive spaces | Expensive interrogators; revisit for high-value assets only |
+| **Post-quantum crypto readiness** (ML-KEM/ML-DSA) | 25-year vessel life vs harvest-now-decrypt-later | Design crypto-agility now; swap algorithms later |
+| **Secure elements / TPM 2.0 + measured boot** | Device identity that survives physical access in port | ATECC608-class now; TPM on Linux gateway |
+| **eBPF observability** on the Linux gateway | Zero-instrumentation tracing of third-party services | Linux-only; needs kernel ≥5.x on target |
+| **WebAssembly edge functions** | Vendor/crew apps run sandboxed on the gateway without full containers | Ecosystem maturing (WASI); trial-worthy |
+| **GaN/SiC power stages** | More efficient 24 V→48 V conversion, less heat in cabinets | Relevant if a 48 V bus spin happens; BOM/cost watch |
+| **LEO satellite / private 5G backhaul** | Fleet sync mid-ocean; port private-5G | Starlink-Maritime-class exists; cost/policy per fleet |
+| **AR crew assistance** (headset + twin overlay) | Guided inspection anchored to the 3D twin | Hardware-dependent; prototype with phone AR first |
+| **Digital-twin training simulators** (Unreal/Omniverse-class rendering) | Crew training on the same twin used for monitoring | High effort; reuse twin *model*, not the web renderer |
+
+## What we explicitly will NOT do
+- No autonomous machinery/propulsion control from ML outputs — advisory alarms and recommendations only, until/unless a future safety case with independent protection layers exists.
+- No cloud-dependent features: every Horizon-1 item must work offline on the vessel first, sync opportunistically second.
+- No synthetic-data accuracy claims: physics-v2 data is still simulation until labelled fleet data exists (B7).
+
+## BOM impact note
+Most Horizon-1 items are software-only (₹0 BOM impact). Hardware-touching ones (secure element, bridge re-selection, wireless sensors) must be re-priced from Indian listings the same way the current BOM was — flagged in `hardware/bom/` when adopted, never silently assumed.
