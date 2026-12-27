@@ -4,8 +4,9 @@ import {Overview,Monitoring,DigitalTwinPage,PageProps} from './pages/core';
 import {Predictive,Analytics,Devices} from './pages/ops';
 import {Comms,Firmware,ConsolePage,EventsPage} from './pages/diag';
 import {Reports,SecurityPage,SettingsPage,DocsPage} from './pages/system';
+const PCB3DPage=React.lazy(()=>import('./pages/pcb3d').then(m=>({default:m.PCB3DPage}))); /* three.js loads only on this page */
 const PAGES:[string,string,string][]=[
- ['overview','Executive Overview','◈'],['monitoring','Machinery Monitoring','◎'],['twin','Digital Twin','⬢'],['predictive','Predictive Maintenance','✦'],['analytics','Edge AI Analytics','ϟ'],['devices','Device Management','▣'],['comms','Communication Diagnostics','⇄'],['firmware','Firmware Management','⎔'],['console','Engineering Console','›_'],['events','Event & Fault History','⚠'],['reports','Reports & Analytics','▤'],['security','Security Center','⬣'],['settings','Settings','⚙'],['docs','Documentation','❏']];
+ ['overview','Executive Overview','◈'],['monitoring','Machinery Monitoring','◎'],['twin','Digital Twin','⬢'],['predictive','Predictive Maintenance','✦'],['analytics','Edge AI Analytics','ϟ'],['devices','Device Management','▣'],['pcb3d','PCB 3D Design','⬡'],['comms','Communication Diagnostics','⇄'],['firmware','Firmware Management','⎔'],['console','Engineering Console','›_'],['events','Event & Fault History','⚠'],['reports','Reports & Analytics','▤'],['security','Security Center','⬣'],['settings','Settings','⚙'],['docs','Documentation','❏']];
 export default function App(){
   const [page,setPage]=useState(()=>location.hash.replace('#','')||'overview');
   const [assets,setAssets]=useState<Asset[]>(()=>makeAssets());
@@ -50,6 +51,7 @@ export default function App(){
       {page==='analytics'&&<Analytics {...props}/>}
       {page==='devices'&&<Devices {...props}/>}
       {page==='comms'&&<Comms/>}
+      {page==='pcb3d'&&<React.Suspense fallback={<div className="empty">Loading 3D viewer…</div>}><PCB3DPage/></React.Suspense>}
       {page==='firmware'&&<Firmware/>}
       {page==='console'&&<ConsolePage {...props}/>}
       {page==='events'&&<EventsPage {...props}/>}

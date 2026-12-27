@@ -23,7 +23,7 @@ A working, tested vertical slice — **sensor physics → firmware health scorin
 | Backend | FastAPI: overview, twin injection, history/events, devices, AI metrics, protocol self-test, DB stats; SQLite default / Postgres-ready | `backend/`, `deployment/` (Docker stack) |
 | Frontend | React + TypeScript, **14 pages**, live twin, fault injection, reports download, RBAC demo, theme | `frontend/` |
 | Security | RBAC, audit log, HMAC-signed manifests, device identity sim, threat model | `security/` |
-| Hardware package | BOM, pin mapping (draft), power architecture, KiCad gate + bring-up checklist | `hardware/` |
+| Hardware package | BOM, pin mapping (draft), power architecture, KiCad gate + bring-up checklist; **interactive 3D PCB web viewer** (orbit/exploded/X-ray, click-to-inspect) | `hardware/`, frontend page “PCB 3D Design” |
 
 ### Capability truth table
 - ✅ **Implemented & tested (simulation):** everything above.
