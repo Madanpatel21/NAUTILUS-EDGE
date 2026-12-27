@@ -14,7 +14,7 @@
 | 4 | **Signed OTA + fleet management** sim (A/B partitions, rollback, cert expiry) | H1 | ✅ Done 2026-12-27: HMAC-signed bundles (reusing security.py), A/B slot updater w/ pending-confirm+rollback+power-loss sim, canary-gated fleet rollout (`ota/nautilus_ota/`). Cert-expiry/device-identity UI remains future (needs PKI) |
 | 5 | Physics-based engine sim v2 + hybrid twin (propeller law, fuel/CII estimator) | H1 | ✅ Done 2026-12-27: MVM diesel (turbo lag, λ-derate, PI governor, propeller cubic, thermal ODE, wear/fouling) + CII/CO2 estimator + physics dataset v2 w/ domain randomization; cross-domain experiment (v1→v2 F1 0.769, v2→v2 0.839). Hybrid PINN residual remains future |
 | 6 | Time-series DB adapter (TimescaleDB/QuestDB) + OpenTelemetry | H1/H2 | ✅ Done 2026-12-27: `backend/app/tsdb.py` QuestDB line-protocol + TimescaleDB hypertable behind the store interface (injectable transports, fake-tested — no live TSDB in sandbox), compose `--profile tsdb` services; OTel HTTP/tick/gateway-poll spans + Prometheus `/metrics`; graceful no-op without OTEL packages |
-| 7 | Offline **LLM maintenance copilot** demo (RAG over manuals, local quantized model) | H1/H2 | Advisory-only diagnostic assistant; must run fully offline on the gateway (no cloud API) |
+| 7 | Offline **LLM maintenance copilot** demo (RAG over manuals, local quantized model) | H1/H2 | ✅ Done 2026-12-27: `copilot/nautilus_copilot/` — BM25 RAG over markdown manuals + live twin grounding, citations on every claim, abstention below relevance threshold, control-request refusals; extractive composer default, optional local GGUF via llama.cpp (`NAUTILUS_COPILOT_MODEL`) with transparent fallback. API: `POST /api/copilot/ask`, `GET /api/copilot/status`. Demo corpus synthetic/simulator-profile (`copilot/manuals/`); drop real manuals via `NAUTILUS_COPILOT_MANUALS`. No live LLM weights in sandbox — backend reports `llm_available:false` honestly |
 | 8 | **Zephyr RTOS `native_posix` + QEMU/Renode ARM emulation in CI** | H2 | First pre-hardware validation: same firmware on emulated STM32 before boards exist |
 
 ---
@@ -81,7 +81,7 @@
 | Technology | Marine-edge relevance | Maturity note |
 |---|---|---|
 | **Time-series foundation models** (Chronos, TimesFM, Moirai-class) | Zero-shot anomaly/forecast on new engine types without retraining | Fast-moving; evaluate offline, distil/quantize before any edge claim |
-| **Local LLM copilots** (quantized open models, RAG over engine manuals) | "Why is turbo temperature trending up?" answered from the manual + twin state, fully offline | Advisory only; guardrails + citations required; never a control input |
+| **Local LLM copilots** (quantized open models, RAG over engine manuals) | "Why is turbo temperature trending up?" answered from the manual + twin state, fully offline | Demo implemented as H1 #7 (`copilot/`); production hardening (real manuals, tuned local model, eval set) remains this watchlist item. Advisory only; guardrails + citations required; never a control input |
 | **Physics-informed neural networks (PINNs)** | Hybrid twins that respect thermodynamics and extrapolate safely | Research-grade; promising for propeller/engine curves |
 | **TSN (802.1Qbv/CAS) + CAN XL + 10BASE-T1S Ethernet** | Deterministic shipboard networks; single-pair Ethernet to sensors | Standardising in marine; adopt at PCB respin, not now |
 | **OPC UA over TSN / PubSub (UDP)** | Shipyard-grade deterministic semantics to shore systems | Watch OPC Foundation marine profiles |

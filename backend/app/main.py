@@ -5,11 +5,12 @@ from pathlib import Path
 from fastapi import FastAPI, Query
 from fastapi.middleware.cors import CORSMiddleware
 ROOT = Path(__file__).resolve().parents[2]
-for p in ["protocols","twin","gateway","ai"]:
+for p in ["protocols","twin","gateway","ai","copilot"]:
     sys.path.insert(0, str(ROOT/p))
 from nautilus_twin import DigitalTwin
 from nautilus_gateway import Gateway
 from nautilus_proto import ModbusDevice, build_rtu, VirtualCanBus, CanFrame, MqttBrokerSim
+from nautilus_copilot import MaintenanceCopilot
 sys.path.insert(0, str(ROOT/"backend"))
 from app.persistence import get_store
 from app.observability import REGISTRY, get_tracer, init_telemetry, install_observability, record_telemetry_insert, span
@@ -68,6 +69,20 @@ def proto_selftest():
     return {"modbus_rtu_hex":resp.hex(),"can_arbitration_order":order,"mqtt":"in-process broker sim"}
 @app.get("/api/db/stats")
 def db_stats(): return {"kind":store.kind,"rows":store.count(),"recent":store.recent(5)}
+copilot = MaintenanceCopilot()
+@app.get("/api/copilot/status")
+def copilot_status(): return copilot.status()
+@app.post("/api/copilot/ask")
+def copilot_ask(body: dict):
+    with span("copilot.ask"):
+        state = None
+        device = body.get("device")
+        if device and history:
+            mine = [h for h in history if h["id"] == device]
+            state = mine[-1] if mine else None
+        result = copilot.ask(body.get("question", ""), twin_state=state)
+        REGISTRY.inc("copilot_questions_total", {"result": result["status"]})
+        return result
 @app.get("/api/efficiency")
 def efficiency(device:str="ME-01"):
     s=twin.by_id(device).state(); return {"device":device,"efficiency":s["efficiency"],"note":"Estimated from electrical proxy — not measured shaft power","state":s}
