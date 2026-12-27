@@ -70,3 +70,12 @@ input,select{background:var(--panel2);border:1px solid var(--line);border-radius
 .sch-netlabel{font:700 11px ui-monospace,Menlo,monospace}
 .sch-tag{font:700 10.5px ui-monospace,Menlo,monospace}
 .sch-title{font:700 13px ui-monospace,Menlo,monospace;fill:#5b7290;letter-spacing:.08em}
+
+/* BOM page */
+.bom-layout{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:16px;align-items:start}
+.bom-tablewrap{max-height:640px;overflow:auto}
+.bom-tbl thead th{position:sticky;top:0;background:var(--panel);z-index:1}
+.bom-tbl tr.selrow td{background:rgba(34,211,238,.10)}
+.mono-sm{font-family:ui-monospace,Menlo,monospace;font-size:11.5px}
+@media(max-width:1100px){.bom-layout{grid-template-columns:1fr}}
+@media print{.side,.topbar,.toolbar,.foot{display:none!important}.bom-tablewrap{max-height:none;overflow:visible}}
