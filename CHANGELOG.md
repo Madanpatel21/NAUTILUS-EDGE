@@ -1,4 +1,8 @@
 # Changelog
+## [Unreleased]
+### Changed
+- BOM re-priced line-by-line in INR from actual Indian listings checked 2026-12-27 (Robu, KTRON, Mouser/DigiKey/element14 India, LionCircuits, Evelta, Chiptronicx): per-unit ₹10,771, lab one-time ₹9,144. Every row now carries a Price Basis + Source; lines without a verified live INR listing remain flagged estimates. Engineering fixes found while pricing: INA226 package corrected to VSSOP-10, AP2112K package corrected to SOT-23-5, U9 specified as 24 V-input B2405S-1W, CP2102N flagged EOL for re-selection.
+
 ## [0.9.0-sim] — simulation release
 ### Added
 - Portable C11 firmware core (virtual sensors, filtering, baseline health scoring) + POSIX HAL; STM32/ESP32 HAL skeletons

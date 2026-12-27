@@ -1,5 +1,5 @@
-/* AUTO-GENERATED from scripts/generate_bom.py — edit there, then regenerate. Prices: budgetary INR estimates (USD-base x 88). */
-export interface BOMRow { ref:string; qty:number; cat:string; part:string; mfr:string; mpn:string; pkg:string; spec:string; unit:number; status:string; alt:string; notes:string }
+/* AUTO-GENERATED from scripts/generate_bom.py - edit there, then regenerate. Prices: INR per row; see basis/source fields. Checked 2026-12-27. */
+export interface BOMRow { ref:string; qty:number; cat:string; part:string; mfr:string; mpn:string; pkg:string; spec:string; unit:number; status:string; alt:string; notes:string; basis:string; source:string }
 export const BOM_ROWS: BOMRow[] = [
  {
   "ref": "U1",
@@ -10,10 +10,12 @@ export const BOM_ROWS: BOMRow[] = [
   "mpn": "STM32H743VIT6",
   "pkg": "LQFP-100",
   "spec": "480 MHz Cortex-M7, FDCAN, ADC+DMA",
-  "unit": 1188,
+  "unit": 1703,
   "status": "Verify pinout vs schematic",
   "alt": "STM32F767VIT6",
-  "notes": "Confirm exact package/FT variant against PCB footprint before order"
+  "notes": "Confirm exact package/FT variant against PCB footprint before order",
+  "basis": "Live IN listing",
+  "source": "Mouser India: STM32H743VIT6 Rs 1,703.48 @qty1 (On Order at check). RS India lists Rs 2,496.61 incl GST. (checked 2026-12-27)"
  },
  {
   "ref": "U2",
@@ -21,13 +23,15 @@ export const BOM_ROWS: BOMRow[] = [
   "cat": "ICs & Modules",
   "part": "ESP32-WROOM-32 module",
   "mfr": "Espressif",
-  "mpn": "ESP32-WROOM-32E",
-  "pkg": "SMD module 18\u00d716",
-  "spec": "Wi-Fi/BLE, UART console, antenna keep-out",
-  "unit": 370,
+  "mpn": "ESP32-WROOM-32E-N4",
+  "pkg": "SMD module 18x16",
+  "spec": "Wi-Fi/BLE, UART console, antenna keep-out; 4 MB flash variant priced",
+  "unit": 258,
   "status": "Shortlisted",
   "alt": "ESP32-WROOM-32D",
-  "notes": "No copper under antenna area; module height drives enclosure"
+  "notes": "No copper under antenna area; module height drives enclosure",
+  "basis": "Live IN listing",
+  "source": "KTRON India: ESP32-WROOM-32E-N4 Rs 257.50 incl GST, in stock. (checked 2026-12-27)"
  },
  {
   "ref": "U3",
@@ -38,10 +42,12 @@ export const BOM_ROWS: BOMRow[] = [
   "mpn": "SN65HVD230DR",
   "pkg": "SOIC-8",
   "spec": "CAN FD PHY, 3.3 V",
-  "unit": 185,
+  "unit": 355,
   "status": "Shortlisted",
   "alt": "TCAN1042GVDR",
-  "notes": "120 \u03a9 termination at J2 (jumper)"
+  "notes": "120 ohm termination at J2 (jumper)",
+  "basis": "Live IN listing",
+  "source": "DigiKey India: SN65HVD230DR Rs 354.59 @qty1 (Rs 267.02 @10). (checked 2026-12-27)"
  },
  {
   "ref": "U4",
@@ -52,10 +58,12 @@ export const BOM_ROWS: BOMRow[] = [
   "mpn": "MAX3485ESA+",
   "pkg": "SOIC-8",
   "spec": "Half-duplex Modbus RTU",
-  "unit": 141,
+  "unit": 744,
   "status": "Shortlisted",
   "alt": "SN65HVD485DR",
-  "notes": "DE direction from U1 GPIO"
+  "notes": "DE direction from U1 GPIO",
+  "basis": "Live IN listing",
+  "source": "element14 India: MAX3485ESA+ Rs 744.34 @qty1. KTRON lists Rs 143.90 but out of stock at check - if it restocks, this line drops ~Rs 600. (checked 2026-12-27)"
  },
  {
   "ref": "U5",
@@ -65,11 +73,13 @@ export const BOM_ROWS: BOMRow[] = [
   "mfr": "Texas Instruments",
   "mpn": "TMP117AIDR",
   "pkg": "SOT-23-5",
-  "spec": "\u00b10.1 \u00b0C I2C temp",
-  "unit": 299,
+  "spec": "+-0.1 degC I2C temp",
+  "unit": 664,
   "status": "Shortlisted",
   "alt": "TMP275",
-  "notes": "Engine-interface temperature"
+  "notes": "Engine-interface temperature",
+  "basis": "IN listing - VERIFY VARIANT",
+  "source": "LionCircuits: TMP117AIDRVR Rs 663.77 - but that is the WSON-6 variant; BOM package is SOT-23-5 (TMP117AIDR). DigiKey India listed AIDRVR at Rs 598.24 (2019 page). Verify exact variant/package + footprint before ordering. (checked 2026-12-27)"
  },
  {
   "ref": "U6",
@@ -77,13 +87,15 @@ export const BOM_ROWS: BOMRow[] = [
   "cat": "Sensors",
   "part": "Power monitor",
   "mfr": "Texas Instruments",
-  "mpn": "INA226AID",
-  "pkg": "SOIC-8",
+  "mpn": "INA226AIDGSR",
+  "pkg": "VSSOP-10 (DGS)",
   "spec": "I2C bus V/I/power, Kelvin sense",
-  "unit": 246,
+  "unit": 298,
   "status": "Shortlisted",
   "alt": "INA219",
-  "notes": "Reads R1 shunt + bus via J-LOAD feed"
+  "notes": "Reads R1 shunt + bus via J-LOAD feed. Package corrected: INA226 is VSSOP-10 (DGS), there is no SOIC-8 INA226 - fix PCB footprint accordingly.",
+  "basis": "IN listing - STALE, re-verify",
+  "source": "DigiKey India product-highlight (2017 page): INA226AIDGSR Rs 298.46. Mouser/DigiKey US qty-1 is $2.66 (~Rs 234 at Rs 88/$1). Price is stale - re-verify live before ordering. (checked 2026-12-27)"
  },
  {
   "ref": "U7",
@@ -94,10 +106,12 @@ export const BOM_ROWS: BOMRow[] = [
   "mpn": "ADXL345BCCZ",
   "pkg": "LGA-14",
   "spec": "3-axis MEMS vibration",
-  "unit": 273,
+  "unit": 179,
   "status": "Shortlisted",
   "alt": "MPU-6050 (alt footprint)",
-  "notes": "Vibration RMS for health score"
+  "notes": "Vibration RMS for health score",
+  "basis": "Live IN listing",
+  "source": "Robu: ADXL345 bare LGA chip Rs 179 incl GST, in stock. (checked 2026-12-27)"
  },
  {
   "ref": "U8",
@@ -109,23 +123,27 @@ export const BOM_ROWS: BOMRow[] = [
   "pkg": "QFN-28",
   "spec": "USB-C debug console",
   "unit": 211,
-  "status": "Verify",
+  "status": "Verify - EOL, RE-SELECT",
   "alt": "FT232RL (alt)",
-  "notes": "TX/RX to U1 DBG pins"
+  "notes": "TX/RX to U1 DBG pins. WARNING: CP2102N-A01-GQFN28 is End-of-Life at Silicon Labs/Mouser - re-select the bridge at PCB layout (FT232RL alt) rather than designing in an EOL part.",
+  "basis": "Estimate (USD x88)",
+  "source": "No buyable qty-1 INR listing found: Mouser India lists Rs 98.55 @73pcs min, EOL/out of stock. Robu generic CP2102 module (Rs 120, in stock) is a different part. Retained USD-base $2.40 x 88 = Rs 211 as a placeholder allowance only. (checked 2026-12-27)"
  },
  {
   "ref": "U9",
   "qty": 1,
   "cat": "Power",
-  "part": "Isolated DC-DC 24\u21925V",
-  "mfr": "RECOM / Morny Sun",
-  "mpn": "R-50505S (candidate)",
+  "part": "Isolated DC-DC 24->5V",
+  "mfr": "Morny Sun / Hi-Link class",
+  "mpn": "B2405S-1W (candidate)",
   "pkg": "SIP/DIP module",
-  "spec": "Isolated 5 V, 1 W class",
-  "unit": 282,
+  "spec": "Isolated 5 V, 1 W class, 24 V input",
+  "unit": 107,
   "status": "Verify isolation rating",
-  "alt": "B0505S-1W",
-  "notes": "Verify isolation voltage + pinout vs datasheet"
+  "alt": "B2405S-2W (2 W class)",
+  "notes": "Verify isolation voltage + pinout vs datasheet. Do NOT substitute B0505S-1W - that is a 5 V-input part and will not run from the 24 V rail.",
+  "basis": "Live IN listing",
+  "source": "Robu: K-CUT B2405S-1W Rs 107 incl GST (verify stock when ordering). Roboway lists B2405S-1WR3 at Rs 65 excl GST in stock. (checked 2026-12-27)"
  },
  {
   "ref": "U10",
@@ -134,12 +152,14 @@ export const BOM_ROWS: BOMRow[] = [
   "part": "LDO 3.3V",
   "mfr": "Diodes Inc.",
   "mpn": "AP2112K-3.3TRG1",
-  "pkg": "SOT-223",
-  "spec": "5 V\u21923.3 V, 600 mA class",
-  "unit": 48,
+  "pkg": "SOT-23-5 (SOT-25)",
+  "spec": "5 V->3.3 V, 600 mA class",
+  "unit": 27,
   "status": "Shortlisted",
   "alt": "TLV1117-33",
-  "notes": "C2 10\u00b5F on output"
+  "notes": "C2 10uF on output. Package corrected vs datasheet: AP2112K-3.3TRG1 is SOT-23-5/SC-74A, not SOT-223 - verify footprint.",
+  "basis": "Live IN listing",
+  "source": "DigiKey India: AP2112K-3.3TRG1 Rs 27.13 @qty1, in stock. element14 India Rs 19.53 @5+. (checked 2026-12-27)"
  },
  {
   "ref": "D1",
@@ -150,10 +170,12 @@ export const BOM_ROWS: BOMRow[] = [
   "mpn": "SMBJ24A",
   "pkg": "SMB",
   "spec": "24 V standoff transient clamp",
-  "unit": 40,
+  "unit": 3,
   "status": "Verify clamp vs fuse",
   "alt": "SMBJ26A",
-  "notes": "Coordinate with F1 rating"
+  "notes": "Coordinate with F1 rating",
+  "basis": "Live IN listing",
+  "source": "Evelta: SMBJ24A Rs 2.90 incl GST @qty1 (JD brand, Mumbai warehouse). Genuine Littelfuse via element14 India cut-tape is ~Rs 15/pc at low qty. (checked 2026-12-27)"
  },
  {
   "ref": "F1",
@@ -162,12 +184,14 @@ export const BOM_ROWS: BOMRow[] = [
   "part": "Fuse + holder, slow-blow",
   "mfr": "Littelfuse",
   "mpn": "0312025 (candidate)",
-  "pkg": "5\u00d720 / SMD holder",
+  "pkg": "5x20 / SMD holder",
   "spec": "2 A slow-blow class",
   "unit": 79,
   "status": "Verify rating at bring-up",
   "alt": "02152xx SMD",
-  "notes": "Size final rating from measured load"
+  "notes": "Size final rating from measured load",
+  "basis": "Estimate - budget allowance",
+  "source": "Retained budgetary allowance - no live INR listing verified in this pass. Included holder. (checked 2026-12-27)"
  },
  {
   "ref": "Q1",
@@ -177,11 +201,13 @@ export const BOM_ROWS: BOMRow[] = [
   "mfr": "onsemi",
   "mpn": "IRLML6402 (candidate)",
   "pkg": "SOT-23",
-  "spec": "P-ch MOSFET \u221220V class",
+  "spec": "P-ch MOSFET -20V class",
   "unit": 53,
   "status": "Verify",
   "alt": "AO3401",
-  "notes": "Gate protection resistor R-GATE in passives kit"
+  "notes": "Gate protection resistor R-GATE in passives kit",
+  "basis": "Estimate - budget allowance",
+  "source": "Retained budgetary allowance - no live INR listing verified in this pass. (checked 2026-12-27)"
  },
  {
   "ref": "Y1",
@@ -195,27 +221,31 @@ export const BOM_ROWS: BOMRow[] = [
   "unit": 31,
   "status": "Verify",
   "alt": "8 MHz alt (check HSE config)",
-  "notes": "Load caps C3/C4 18 pF in ceramics kit"
+  "notes": "Load caps C3/C4 18 pF in ceramics kit",
+  "basis": "Estimate - budget allowance",
+  "source": "Retained budgetary allowance - no live INR listing verified in this pass. (checked 2026-12-27)"
  },
  {
   "ref": "C1",
   "qty": 1,
   "cat": "Passives",
-  "part": "Electrolytic 470\u00b5F 35V",
+  "part": "Electrolytic 470uF 35V",
   "mfr": "Nichicon/Cheapatronics",
   "mpn": "UHE1V471MHD (candidate)",
-  "pkg": "Radial \u00d810",
+  "pkg": "Radial dia.10",
   "spec": "5 V rail bulk",
   "unit": 48,
   "status": "Verify",
-  "alt": "470\u00b5F/25V alt",
-  "notes": "Height check vs enclosure"
+  "alt": "470uF/25V alt",
+  "notes": "Height check vs enclosure",
+  "basis": "Estimate - budget allowance",
+  "source": "Retained budgetary allowance - no live INR listing verified in this pass. (checked 2026-12-27)"
  },
  {
   "ref": "C2, C3, C4",
   "qty": 3,
   "cat": "Passives",
-  "part": "Ceramic caps kit (10\u00b5F / 100nF / 18pF)",
+  "part": "Ceramic caps kit (10uF / 100nF / 18pF)",
   "mfr": "Murata",
   "mpn": "GRM188R61E106KA73 + 100nF",
   "pkg": "0805",
@@ -223,7 +253,9 @@ export const BOM_ROWS: BOMRow[] = [
   "unit": 106,
   "status": "Shortlisted",
   "alt": "",
-  "notes": "Line covers the 3 placed caps; buy reel extras"
+  "notes": "Line covers the 3 placed caps; buy reel extras",
+  "basis": "Estimate - budget allowance",
+  "source": "Retained budgetary allowance - no live INR listing verified in this pass. (Unit price is per placed capacitor.) (checked 2026-12-27)"
  },
  {
   "ref": "RPU1-2, R-KIT",
@@ -233,25 +265,29 @@ export const BOM_ROWS: BOMRow[] = [
   "mfr": "Yageo",
   "mpn": "RC0805FR-074K7L etc.",
   "pkg": "0805",
-  "spec": "4k7 I2C pull-ups \u00d72 + series Rs",
+  "spec": "4k7 I2C pull-ups x2 + series Rs",
   "unit": 132,
   "status": "Shortlisted",
   "alt": "",
-  "notes": "Includes LED series resistors + MOSFET gate R"
+  "notes": "Includes LED series resistors + MOSFET gate R",
+  "basis": "Estimate - budget allowance",
+  "source": "Retained budgetary allowance (includes spares/extras) - no live INR listing verified in this pass. (Unit price is per placed resistor.) (checked 2026-12-27)"
  },
  {
   "ref": "R1",
   "qty": 1,
   "cat": "Sensors",
-  "part": "Current shunt 2m\u03a9 3W",
+  "part": "Current shunt 2mohm 3W",
   "mfr": "Bourns / Vishay",
   "mpn": "CSS2H-2512R002F (candidate)",
   "pkg": "2512",
   "spec": "Kelvin 4-terminal sense",
   "unit": 75,
   "status": "Verify value vs load",
-  "alt": "1m\u03a9 / 5m\u03a9 variants",
-  "notes": "Final m\u03a9 from measured full-load current"
+  "alt": "1mohm / 5mohm variants",
+  "notes": "Final mohm from measured full-load current",
+  "basis": "Estimate - budget allowance",
+  "source": "Retained budgetary allowance - no live INR listing verified in this pass. (checked 2026-12-27)"
  },
  {
   "ref": "D2-D4",
@@ -265,7 +301,9 @@ export const BOM_ROWS: BOMRow[] = [
   "unit": 13,
   "status": "Shortlisted",
   "alt": "",
-  "notes": "Each with series R from kit"
+  "notes": "Each with series R from kit",
+  "basis": "Estimate - budget allowance",
+  "source": "Retained budgetary allowance - no live INR listing verified in this pass. (Unit price is per LED.) (checked 2026-12-27)"
  },
  {
   "ref": "J1",
@@ -276,10 +314,12 @@ export const BOM_ROWS: BOMRow[] = [
   "mpn": "KF301-2P-5.08 (candidate)",
   "pkg": "Screw terminal",
   "spec": "24 V IN",
-  "unit": 40,
+  "unit": 9,
   "status": "Shortlisted",
   "alt": "",
-  "notes": "Green, wire-entry direction per mech drawing"
+  "notes": "Green, wire-entry direction per mech drawing",
+  "basis": "Live IN listing",
+  "source": "Robu: KF301 2-pin 5.08mm screw terminal Rs 9 incl GST @qty1 (Rs 7 @10+), in stock. (checked 2026-12-27)"
  },
  {
   "ref": "J2, J3",
@@ -290,24 +330,28 @@ export const BOM_ROWS: BOMRow[] = [
   "mpn": "KF301-2P-5.08",
   "pkg": "Screw terminal",
   "spec": "CAN + Modbus segments",
-  "unit": 40,
+  "unit": 9,
   "status": "Shortlisted",
   "alt": "",
-  "notes": "Blue; J2 carries 120 \u03a9 term jumper"
+  "notes": "Blue; J2 carries 120 ohm term jumper",
+  "basis": "Live IN listing",
+  "source": "Robu: KF301 2-pin 5.08mm screw terminal Rs 9 incl GST each, in stock. (checked 2026-12-27)"
  },
  {
   "ref": "J-USB",
   "qty": 1,
   "cat": "Connectors",
   "part": "USB-C receptacle",
-  "mfr": "Amphenol",
-  "mpn": "USB4105-GF-A (candidate)",
+  "mfr": "Generic 16-pin SMD",
+  "mpn": "KSTC0844-class",
   "pkg": "SMD USB-C",
   "spec": "Debug console",
-  "unit": 75,
+  "unit": 6,
   "status": "Verify footprint",
-  "alt": "Generic USB-C 16-pin",
-  "notes": "Mid-mount height vs enclosure cutout"
+  "alt": "",
+  "notes": "Mid-mount height vs enclosure cutout",
+  "basis": "Live IN listing",
+  "source": "KTRON India: 16-pin USB-C SMD receptacle Rs 5.55 incl GST @qty1 tier (listing min order qty 4), in stock. Priced as generic 16-pin class; verify against final footprint. (checked 2026-12-27)"
  },
  {
   "ref": "J-SWD",
@@ -321,7 +365,9 @@ export const BOM_ROWS: BOMRow[] = [
   "unit": 22,
   "status": "Shortlisted",
   "alt": "",
-  "notes": "SWDIO/SWCLK/GND/3V3"
+  "notes": "SWDIO/SWCLK/GND/3V3",
+  "basis": "Estimate - budget allowance",
+  "source": "Retained budgetary allowance - no live INR listing verified in this pass. (checked 2026-12-27)"
  },
  {
   "ref": "J-GPIO",
@@ -335,7 +381,9 @@ export const BOM_ROWS: BOMRow[] = [
   "unit": 35,
   "status": "Shortlisted",
   "alt": "",
-  "notes": "Labelled nets per schematic"
+  "notes": "Labelled nets per schematic",
+  "basis": "Estimate - budget allowance",
+  "source": "Retained budgetary allowance - no live INR listing verified in this pass. (checked 2026-12-27)"
  },
  {
   "ref": "SW1",
@@ -349,7 +397,9 @@ export const BOM_ROWS: BOMRow[] = [
   "unit": 18,
   "status": "Shortlisted",
   "alt": "",
-  "notes": ""
+  "notes": "",
+  "basis": "Estimate - budget allowance",
+  "source": "Retained budgetary allowance - no live INR listing verified in this pass. (checked 2026-12-27)"
  },
  {
   "ref": "BZ1",
@@ -363,7 +413,9 @@ export const BOM_ROWS: BOMRow[] = [
   "unit": 97,
   "status": "Verify drive",
   "alt": "Magnetic buzzer + driver",
-  "notes": "Check SPL + drive current"
+  "notes": "Check SPL + drive current",
+  "basis": "Estimate - budget allowance",
+  "source": "Retained budgetary allowance - no live INR listing verified in this pass. (checked 2026-12-27)"
  },
  {
   "ref": "PS1",
@@ -374,10 +426,12 @@ export const BOM_ROWS: BOMRow[] = [
   "mpn": "CYG171-class (candidate)",
   "pkg": "Process thread",
   "spec": "0-10 bar, 4-20 mA loop",
-  "unit": 1584,
+  "unit": 3463,
   "status": "Verify medium/pressure range",
   "alt": "0-16 bar variant",
-  "notes": "Marine-rated candidate \u2014 verify datasheet + range vs engine"
+  "notes": "Marine-rated candidate - verify datasheet + range vs engine",
+  "basis": "Live IN listing - RANGE DIFFERS",
+  "source": "Robu: Pro-Range PR15C-PAS-100 4-20mA transmitter Rs 3,463 incl GST in stock - but that part is 0-10 MPa whereas the BOM candidate is 0-10 bar. Price is for the transmitter class only; select range/medium for the engine before ordering. IndiaMART Danfoss MBS 3000 listed Rs 3,600 corroborates the class price. (checked 2026-12-27)"
  },
  {
   "ref": "TS1",
@@ -388,24 +442,28 @@ export const BOM_ROWS: BOMRow[] = [
   "mpn": "PT100 probe w/ cable",
   "pkg": "Probe",
   "spec": "Coolant/oil temperature",
-  "unit": 484,
+  "unit": 129,
   "status": "Verify",
   "alt": "NTC 10k probe",
-  "notes": "Interface divider/conditioning TBD at bring-up"
+  "notes": "Interface divider/conditioning TBD at bring-up",
+  "basis": "Live IN listing",
+  "source": "Robu: PT100-S waterproof probe (1m cable, SS pole) Rs 129 incl GST, in stock. Probe only - signal conditioning is extra/TBD. (checked 2026-12-27)"
  },
  {
   "ref": "PCB1",
   "qty": 1,
   "cat": "PCB & Mechanical",
-  "part": "PCB fab 110\u00d780mm 2-layer ENIG",
-  "mfr": "JLCPCB-class fab",
+  "part": "PCB fab 110x80mm 2-layer ENIG",
+  "mfr": "Indian fab (LionCircuits-class)",
   "mpn": "Custom design (KiCad gate)",
-  "pkg": "110\u00d780 FR4",
+  "pkg": "110x80 FR4",
   "spec": "Node carrier (this design package)",
-  "unit": 528,
-  "status": "\u26d4 pending KiCad layout+ERC",
+  "unit": 160,
+  "status": "pending KiCad layout+ERC",
   "alt": "4-layer spin if EMC demands",
-  "notes": "Budgetary per-piece at 5-pc fab quantity"
+  "notes": "Budgetary per-piece at 5-pc fab quantity. No Gerbers exist yet (KiCad gate), so no exact fab quote is possible.",
+  "basis": "Estimate - fab-class budget",
+  "source": "Based on LionCircuits-class (Bengaluru) market comparisons: 2-layer 100x100mm approx Rs 600 per 5 pcs (HASL). Budgeted Rs 160/pc for 110x80 ENIG at 5 pcs, excl shipping/GST - confirm by instant quote once Gerbers exist. (checked 2026-12-27)"
  },
  {
   "ref": "ENC1",
@@ -413,19 +471,21 @@ export const BOM_ROWS: BOMRow[] = [
   "cat": "PCB & Mechanical",
   "part": "Enclosure IP65 + DIN bracket",
   "mfr": "Generic IP65 box",
-  "mpn": "150\u00d7110\u00d770 candidate",
+  "mpn": "IP65 ABS box (Robu R260513-class)",
   "pkg": "IP65 box",
   "spec": "Node housing",
-  "unit": 748,
+  "unit": 249,
   "status": "Verify cutouts",
   "alt": "Smaller box if height allows",
-  "notes": "USB-C + gland positions from mech sketch"
+  "notes": "USB-C + gland positions from mech sketch",
+  "basis": "Live IN listing - SIZE DIFFERS",
+  "source": "Robu: IP65 ABS junction box 115x90x55mm (inner) Rs 249 incl GST, in stock. BOM candidate was 150x110x70 - verify the 110x80 PCB, glands and DIN bracket fit the priced box before purchase. (checked 2026-12-27)"
  },
  {
   "ref": "MECH1",
   "qty": 1,
   "cat": "PCB & Mechanical",
-  "part": "Standoffs, screws, cable glands M12\u00d72",
+  "part": "Standoffs, screws, cable glands M12x2",
   "mfr": "Generic",
   "mpn": "Kit",
   "pkg": "M3 + M12 glands",
@@ -433,7 +493,9 @@ export const BOM_ROWS: BOMRow[] = [
   "unit": 317,
   "status": "Shortlisted",
   "alt": "",
-  "notes": ""
+  "notes": "",
+  "basis": "Estimate - budget allowance",
+  "source": "Retained budgetary allowance - no live INR listing verified in this pass. (checked 2026-12-27)"
  },
  {
   "ref": "CABLE1",
@@ -442,12 +504,14 @@ export const BOM_ROWS: BOMRow[] = [
   "part": "Harness: CAN + RS485 + power (2m)",
   "mfr": "Generic",
   "mpn": "Custom harness",
-  "pkg": "\u2014",
+  "pkg": "-",
   "spec": "Bench/field interconnect",
   "unit": 264,
   "status": "Shortlisted",
   "alt": "",
-  "notes": "Twisted pair for CAN/485"
+  "notes": "Twisted pair for CAN/485",
+  "basis": "Estimate - budget allowance",
+  "source": "Retained budgetary allowance - no live INR listing verified in this pass. (checked 2026-12-27)"
  },
  {
   "ref": "LAB1",
@@ -458,10 +522,12 @@ export const BOM_ROWS: BOMRow[] = [
   "mpn": "NUCLEO-F767ZI",
   "pkg": "Dev board",
   "spec": "Bring-up reference + on-target firmware test",
-  "unit": 2288,
+  "unit": 3879,
   "status": "Buy 1 for bring-up",
   "alt": "NUCLEO-H743ZI2",
-  "notes": "One-time lab item \u2014 excluded from per-unit cost"
+  "notes": "One-time lab item - excluded from per-unit cost",
+  "basis": "IN listing - OUT OF STOCK",
+  "source": "Chiptronicx (India): NUCLEO-F767ZI Rs 3,878.66 incl GST, out of stock at check. RS India lists Rs 7,010.21 incl GST; ST eStore US lists $34.39. Budget uses the Chiptronicx figure - if ordering via RS India add approx Rs 3,131. (checked 2026-12-27)"
  },
  {
   "ref": "LAB2",
@@ -469,13 +535,15 @@ export const BOM_ROWS: BOMRow[] = [
   "cat": "Lab / one-time",
   "part": "ESP32 DevKit",
   "mfr": "Espressif",
-  "mpn": "ESP32-DevKitC",
+  "mpn": "ESP32-DevKitC-32E",
   "pkg": "Dev board",
   "spec": "Radio node bring-up",
-  "unit": 792,
+  "unit": 1129,
   "status": "Buy 1 for bring-up",
   "alt": "",
-  "notes": "One-time lab item"
+  "notes": "One-time lab item",
+  "basis": "Live IN listing",
+  "source": "Robu: official Espressif ESP32-DevKitC-32E Rs 1,129 incl GST, in stock. Robu generic ESP32-WROOM-32 dev board at Rs 462 is a lower-cost alternative. (checked 2026-12-27)"
  },
  {
   "ref": "LAB3",
@@ -489,6 +557,8 @@ export const BOM_ROWS: BOMRow[] = [
   "unit": 4136,
   "status": "Buy once",
   "alt": "Saleae-clone logic analyser",
-  "notes": "One-time lab item"
+  "notes": "One-time lab item",
+  "basis": "Estimate - budget allowance",
+  "source": "Retained budgetary allowance for bench PSU + cables + logic analyser - no itemised INR listing verified in this pass. (checked 2026-12-27)"
  }
 ];

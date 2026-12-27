@@ -21,7 +21,7 @@ Status key: ✅ done+tested · 🟡 simulated/partial · ⏳ planned · ⛔ lack
 | Security RBAC/signing/audit | ✅ (simulation-grade crypto) | pytest incl. tamper test |
 | Docker deployment | 🟡 YAML validated; run blocked (no daemon) | B2 |
 | KiCad PCB | 🟡 design package drafted; layout gated | B5 |
-| Bill of Materials | ✅ 35 lines / ₹9,010 per unit + ₹7,216 lab (budgetary); generated CSV+XLSX+web page from one source (`scripts/generate_bom.py`); interactive costing/search/export screenshot-verified | `hardware/bom/`, frontend `bom` page |
+| Bill of Materials | ✅ 35 lines / ₹10,771 per unit + ₹9,144 lab; re-priced 2026-12-27 line-by-line from Indian listings (Robu/KTRON/Mouser/DigiKey/element14 IN etc.) with per-row Price Basis+Source — 15 live, 3 flagged-listing, 17 flagged estimates (nothing estimate-based shown as live); generated CSV+XLSX+web page from one source (`scripts/generate_bom.py`); interactive costing/search/export screenshot-verified | `hardware/bom/`, frontend `bom` page |
 | Circuit schematic web page | ✅ SVG, pin-derived Manhattan routing, net/trunk highlighting, section views, screenshot-verified | frontend `circuit` page, `lib/schematic.ts` |
 | PCB 3D web viewer | ✅ interactive (Three.js): orbit/zoom/click-select, exploded slider, X-ray, section filters; screenshot-verified (docs/pcb-3d-*.png) | frontend `pcb3d` page, `lib/pcbModel.ts` |
 | CI (GitHub Actions) | ✅ workflow committed | `.github/workflows/ci.yml` |

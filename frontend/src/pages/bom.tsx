@@ -20,7 +20,7 @@ export function BOMPage() {
     let rows = BOM_ROWS.filter(r =>
       (includeLab || r.cat !== LAB) &&
       (cat === 'All' || r.cat === cat) &&
-      (!needle || `${r.ref} ${r.part} ${r.mpn} ${r.mfr} ${r.spec}`.toLowerCase().includes(needle)));
+      (!needle || `${r.ref} ${r.part} ${r.mpn} ${r.mfr} ${r.spec} ${r.basis} ${r.source}`.toLowerCase().includes(needle)));
     rows = [...rows].sort((a, b) =>
       sort === 'line-desc' ? b.qty * b.unit - a.qty * a.unit :
       sort === 'qty-desc' ? b.qty - a.qty :
@@ -35,17 +35,17 @@ export function BOMPage() {
 
   const exportCsv = () => {
     const esc = (v: string | number) => `"${String(v).replace(/"/g, '""')}"`;
-    const lines = ['Ref,Qty,Category,Part,Manufacturer,MPN,Package,Key Specification,Unit Est INR,Line Est INR,Status,Alternate,Notes'];
-    filtered.forEach(r => lines.push([r.ref, r.qty * boards, r.cat, r.part, r.mfr, r.mpn, r.pkg, r.spec, Math.round(r.unit), Math.round(r.qty * boards * r.unit), r.status, r.alt, r.notes].map(esc).join(',')));
-    lines.push(`"BUDGETARY ESTIMATES — verify before ordering, boards=${boards}"`);
+    const lines = ['Ref,Qty,Category,Part,Manufacturer,MPN,Package,Key Specification,Unit Est INR,Line Est INR,Price Basis,Source,Status,Alternate,Notes'];
+    filtered.forEach(r => lines.push([r.ref, r.qty * boards, r.cat, r.part, r.mfr, r.mpn, r.pkg, r.spec, Math.round(r.unit), Math.round(r.qty * boards * r.unit), r.basis, r.source, r.status, r.alt, r.notes].map(esc).join(',')));
+    lines.push(`"Prices checked 2026-12-27 - see Price Basis/Source per line; verify before ordering, boards=${boards}"`);
     const blob = new Blob([lines.join('\n')], { type: 'text/csv' });
     const u = URL.createObjectURL(blob); const a = document.createElement('a'); a.href = u; a.download = 'nautilus-edge-bom.csv'; a.click(); URL.revokeObjectURL(u);
   };
 
   return <div>
     <h2 className="pageh">Bill of Materials</h2>
-    <p className="sub">Prototype node BOM — every line from the schematic/PCB design package, with manufacturer part numbers, alternates, and budgetary pricing. Single source of truth: <code>scripts/generate_bom.py</code> (regenerates the CSV, Excel and this page's data together).</p>
-    <div className="banner warnb">Prices are <b>budgetary 1-off planning estimates in INR</b> (USD-base figures converted at ₹88 = $1 planning rate) — confirm availability and live pricing with Indian suppliers (Robu, Electronica, Amazon.in, DigiKey/Mouser India, or the Bengaluru market) before ordering. Excludes assembly, shipping, taxes and calibration. Verify every MPN against its datasheet and the KiCad footprint before ordering (see <code>hardware/docs/bringup_checklist.md</code>).</div>
+    <p className="sub">Prototype node BOM — every line from the schematic/PCB design package, with manufacturer part numbers, alternates, and <b>Indian-market INR pricing with a Price Basis + Source on every row</b>. Single source of truth: <code>scripts/generate_bom.py</code> (regenerates the CSV, Excel and this page's data together).</p>
+    <div className="banner warnb">Re-priced <b>line-by-line from Indian listings checked 27 Dec 2026</b> (Robu, KTRON, Mouser/DigiKey/element14 India, LionCircuits, Evelta, Chiptronicx). Lines marked <b>Live IN listing</b> come from an actual seller page found that day; lines marked <b>Estimate</b> had no verified live INR listing and keep a flagged budget allowance — nothing estimate-based is presented as a live price. Caveats (out-of-stock, variant/range differs, stale listing) are spelled out per row in <b>Price Basis/Source</b> — click a row for detail. Prices move: re-verify with the supplier before ordering. Excludes assembly, shipping, taxes and calibration. Verify every MPN against its datasheet and the KiCad footprint before ordering (see <code>hardware/docs/bringup_checklist.md</code>).</div>
     <div className="grid4">
       <Stat label="Per-unit estimate" value={money(unitTotal)} sub="excl. lab items, assembly & shipping" />
       <Stat label="Lab one-time" value={money(labTotal)} sub="dev boards + bench kit, buy once" />
@@ -72,12 +72,13 @@ export function BOMPage() {
         action={<><button className="btn" onClick={() => window.print()}>⎙ Print</button>{' '}<button className="btn primary" onClick={exportCsv}>⬇ Export CSV</button></>}>
         <div className="bom-tablewrap">
           <table className="tbl bom-tbl">
-            <thead><tr><th>Ref</th><th>Part</th><th>MPN</th><th>Qty</th><th>Unit est.</th><th>Line est.</th><th>Status</th></tr></thead>
+            <thead><tr><th>Ref</th><th>Part</th><th>MPN</th><th>Qty</th><th>Unit est.</th><th>Line est.</th><th>Price basis</th><th>Status</th></tr></thead>
             <tbody>
               {filtered.map(r => (
                 <tr key={r.ref} className={selected.ref === r.ref ? 'selrow' : ''} onClick={() => setSelected(r)} style={{ cursor: 'pointer' }}>
                   <td><b>{r.ref}</b></td><td>{r.part}</td><td className="mono-sm">{r.mpn}</td>
                   <td>{r.qty * boards}</td><td>{money(r.unit)}</td><td><b>{money(r.qty * boards * r.unit)}</b></td>
+                  <td style={{ fontSize: 12 }}>{r.basis}</td>
                   <td><Badge tone={r.status.includes('pending') ? 'warn' : r.status.includes('Verify') ? 'warn' : 'ok'}>{r.status}</Badge></td>
                 </tr>
               ))}
@@ -97,6 +98,8 @@ export function BOMPage() {
             <tr><td>Qty / node</td><td>{selected.qty} (×{boards} = {selected.qty * boards})</td></tr>
             <tr><td>Unit est.</td><td>{money(selected.unit)}</td></tr>
             <tr><td>Line est.</td><td><b>{money(selected.qty * boards * selected.unit)}</b></td></tr>
+            <tr><td>Price basis</td><td>{selected.basis}</td></tr>
+            <tr><td>Source</td><td>{selected.source}</td></tr>
             <tr><td>Status</td><td>{selected.status}</td></tr>
           </tbody></table>
           {selected.notes && <p className="sub" style={{ marginTop: 10 }}>📝 {selected.notes}</p>}
