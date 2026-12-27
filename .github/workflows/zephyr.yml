@@ -1,0 +1,84 @@
+name: Zephyr (native_posix + QEMU ARM)
+
+# Roadmap H1 #8: first pre-hardware validation of the portable firmware core
+# on a real RTOS (host build) and emulated ARM Cortex-M3 (QEMU lm3s6965evb).
+# Runs the NAUTILUS EDGE Zephyr demo and asserts the banner, frame output and
+# the watchdog-supervisor demo actually appear in the console log.
+
+on:
+  push:
+    paths: ["firmware/**", "west.yml", ".github/workflows/zephyr.yml"]
+  pull_request:
+    paths: ["firmware/**", "west.yml", ".github/workflows/zephyr.yml"]
+  workflow_dispatch:
+
+jobs:
+  native-posix:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - name: Host dependencies + west
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y cmake ninja-build device-tree-compiler
+          pip install west
+      - uses: actions/cache@v4
+        with:
+          path: |
+            zephyr
+            modules
+            tools
+          key: west-${{ hashFiles('west.yml') }}
+      - name: Initialise workspace and fetch Zephyr + modules
+        run: west init -l && west update
+      - name: Build for native_posix_64 (host toolchain, no SDK download)
+        run: >
+          west build -b native_posix_64 -d build-native
+          firmware/zephyr/nautilus_edge
+          -- -DZEPHYR_TOOLCHAIN_VARIANT=host
+      - name: Run 15 s and verify banner / frames / watchdog demo
+        run: |
+          timeout 15 ./build-native/zephyr/zephyr.exe > native.log 2>&1 || true
+          cat native.log
+          grep -q "NAUTILUS EDGE ZEPHYR DEMO START" native.log
+          grep -q "frame 20" native.log
+          grep -q "watchdog: acquisition starved" native.log
+          grep -q "NAU STATUS" native.log
+
+  qemu-cortex-m3:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - name: ARM toolchain (gnuarmemb), QEMU, west
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y cmake ninja-build device-tree-compiler gcc-arm-none-eabi qemu-system-arm
+          pip install west
+      - uses: actions/cache@v4
+        with:
+          path: |
+            zephyr
+            modules
+            tools
+          key: west-${{ hashFiles('west.yml') }}
+      - name: Initialise workspace and fetch Zephyr + modules
+        run: west init -l && west update
+      - name: Build for qemu_cortex_m3
+        env:
+          ZEPHYR_TOOLCHAIN_VARIANT: gnuarmemb
+          GNUARMEMB_TOOLCHAIN_PATH: /usr
+        run: west build -b qemu_cortex_m3 -d build-qemu firmware/zephyr/nautilus_edge
+      - name: Run 20 s under QEMU and verify console output
+        run: |
+          timeout 20 west qemu -d build-qemu > qemu.log 2>&1 || true
+          cat qemu.log
+          grep -q "NAUTILUS EDGE ZEPHYR DEMO START" qemu.log
+          grep -q "board=qemu_cortex_m3" qemu.log
+          grep -q "watchdog: acquisition starved" qemu.log
+          grep -q "NAU STATUS" qemu.log

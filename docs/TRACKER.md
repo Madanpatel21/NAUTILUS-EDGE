@@ -21,6 +21,7 @@ Status key: ✅ done+tested · 🟡 simulated/partial · ⏳ planned · ⛔ lack
 | Int8 quantization | ✅ | int8 forest 9,330 B est flash (float32 29,856 B), F1 0.9706 vs 0.9707, 99.78% agree; int16 11,196 B identical F1; C-vs-sim maxdiff 1e-06; distilled MLP int8 TFLite 4,576 B (agree 100% n=500). MCU latency/RAM TBD on board (B6). `ai/edge_model/quantize_edge.py`+`verify_int8.py`+`export_tflite.py` |
 | Backend FastAPI | ✅ | TestClient + live curl |
 | Persistence SQLite→Postgres | 🟡 SQLite ✅ tested; Postgres ⛔ no server | B3 |
+| Zephyr RTOS demo + CI (native_posix/QEMU) | ✅ sim | `firmware/zephyr/nautilus_edge` on Zephyr v3.7.0 LTS (west.yml pin, zephyr.yml workflow); native_posix_64 built+run locally in sandbox (banner/frames/watchdog/FAULT alarms verified); qemu_cortex_m3 job CI-side (no ARM toolchain in sandbox) | `firmware/zephyr/`, `west.yml`, `.github/workflows/zephyr.yml` |
 | Offline maintenance copilot (RAG) | ✅ sim | BM25 over manuals + twin grounding, citations, abstention, control-refusal guardrails; extractive default + optional local GGUF (llama.cpp) fallback-reported; demo corpus synthetic. 13 tests (11 unit + 2 API) | `copilot/nautilus_copilot/`, `copilot/manuals/`, `/api/copilot/*` |
 | TSDB adapters (QuestDB/TimescaleDB) + OpenTelemetry | ✅ sim | `backend/app/tsdb.py` line-protocol/hypertable adapters behind store interface (fake-transport tests, no live server — B3-class); OTel spans + `/metrics`; compose `--profile tsdb` | `backend/app/{tsdb,observability}.py`, 8 tests |
 | Frontend 14 pages | ✅ | production build clean |
@@ -35,7 +36,7 @@ Status key: ✅ done+tested · 🟡 simulated/partial · ⏳ planned · ⛔ lack
 | Benchmarks | ✅ measured | docs/benchmarks.json |
 | GitHub remote push | ⛔ needs maintainer credentials | B9 |
 
-| Roadmap H1/H2/H3 proposals | 🟡 items 1–7 of 8 done | Zephyr/QEMU CI (#8) and IACS E26/E27 mapping remain — see `docs/ROADMAP.md` |
+| Roadmap H1/H2/H3 proposals | ✅ sequential items 1–8 done | IACS E26/E27 mapping and other H1 bullets (AAS export, WebSocket streaming, fuzzing, SBOM…) remain in `docs/ROADMAP.md` |
 
 ## Release status
 v0.9.0-sim: **software-complete simulation release**. Not hardware-validated. See ACCEPTANCE_REPORT.

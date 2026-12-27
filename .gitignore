@@ -15,3 +15,13 @@ __pycache__/
 coverage.json
 htmlcov/
 *.npy
+# West/Zephyr workspace anchored at repo root (see west.yml) — anchored
+# patterns so firmware/zephyr/ app sources are NOT ignored.
+/.west/
+/zephyr/
+/modules/
+/tools/
+/bootloader/
+/build-native/
+/build-qemu/
+firmware/zephyr/nautilus_edge/build/

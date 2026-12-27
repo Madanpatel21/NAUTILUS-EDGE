@@ -17,7 +17,7 @@ jobs:
       - uses: actions/setup-python@v5
         with: {python-version: '3.12'}
       - run: pip install -r requirements.txt coverage
-      - run: PYTHONPATH=protocols:twin:gateway:ai:backend:security python -m pytest protocols/tests twin/tests ai/tests gateway/tests backend/tests security/test_security.py -q
+      - run: PYTHONPATH=protocols:twin:gateway:ai:backend:security:copilot:ota python -m pytest protocols/tests twin/tests ai/tests gateway/tests backend/tests security/test_security.py ota/tests copilot/tests -q
       - name: Validate docker-compose YAML
         run: python -c "import yaml,sys; d=yaml.safe_load(open('deployment/docker-compose.yml')); assert {'postgres','mosquitto','backend','frontend'} <= set(d['services']); print('compose ok')" || pip install pyyaml && python -c "import yaml; d=yaml.safe_load(open('deployment/docker-compose.yml')); assert {'postgres','mosquitto','backend','frontend'} <= set(d['services']); print('compose ok')"
       - name: Secret-scan (fail on obvious credentials)

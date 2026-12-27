@@ -1,0 +1,16 @@
+# West workspace manifest for NAUTILUS EDGE.
+# This repository is its own manifest repository: `west init -l` at the repo
+# root anchors a workspace here and `west update` clones Zephyr (pinned LTS)
+# plus its modules next to the tree. Used by .github/workflows/zephyr.yml
+# and for local Zephyr builds (see firmware/zephyr/README.md).
+manifest:
+  remotes:
+    - name: zephyrproject
+      url-base: https://github.com/zephyrproject-rtos
+  projects:
+    - name: zephyr
+      remote: zephyrproject
+      revision: v3.7.0
+      import: true
+  self:
+    path: .
