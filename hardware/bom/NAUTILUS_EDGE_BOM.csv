@@ -1,38 +1,38 @@
-Ref,Qty,Category,Part,Manufacturer,MPN,Package,Key Specification,Unit Est USD,Line Est USD,Status,Alternate,Notes
-U1,1,ICs & Modules,MCU STM32H7,STMicroelectronics,STM32H743VIT6,LQFP-100,"480 MHz Cortex-M7, FDCAN, ADC+DMA",13.5,13.5,Verify pinout vs schematic,STM32F767VIT6,Confirm exact package/FT variant against PCB footprint before order
-U2,1,ICs & Modules,ESP32-WROOM-32 module,Espressif,ESP32-WROOM-32E,SMD module 18×16,"Wi-Fi/BLE, UART console, antenna keep-out",4.2,4.2,Shortlisted,ESP32-WROOM-32D,No copper under antenna area; module height drives enclosure
-U3,1,ICs & Modules,CAN FD transceiver,Texas Instruments,SN65HVD230DR,SOIC-8,"CAN FD PHY, 3.3 V",2.1,2.1,Shortlisted,TCAN1042GVDR,120 Ω termination at J2 (jumper)
-U4,1,ICs & Modules,RS-485 transceiver,Maxim/ADI,MAX3485ESA+,SOIC-8,Half-duplex Modbus RTU,1.6,1.6,Shortlisted,SN65HVD485DR,DE direction from U1 GPIO
-U5,1,Sensors,Temperature sensor,Texas Instruments,TMP117AIDR,SOT-23-5,±0.1 °C I2C temp,3.4,3.4,Shortlisted,TMP275,Engine-interface temperature
-U6,1,Sensors,Power monitor,Texas Instruments,INA226AID,SOIC-8,"I2C bus V/I/power, Kelvin sense",2.8,2.8,Shortlisted,INA219,Reads R1 shunt + bus via J-LOAD feed
-U7,1,Sensors,Accelerometer,Analog Devices,ADXL345BCCZ,LGA-14,3-axis MEMS vibration,3.1,3.1,Shortlisted,MPU-6050 (alt footprint),Vibration RMS for health score
-U8,1,ICs & Modules,USB-UART bridge,Silicon Labs,CP2102N-A01-GQFN28,QFN-28,USB-C debug console,2.4,2.4,Verify,FT232RL (alt),TX/RX to U1 DBG pins
-U9,1,Power,Isolated DC-DC 24→5V,RECOM / Morny Sun,R-50505S (candidate),SIP/DIP module,"Isolated 5 V, 1 W class",3.2,3.2,Verify isolation rating,B0505S-1W,Verify isolation voltage + pinout vs datasheet
-U10,1,Power,LDO 3.3V,Diodes Inc.,AP2112K-3.3TRG1,SOT-223,"5 V→3.3 V, 600 mA class",0.55,0.55,Shortlisted,TLV1117-33,C2 10µF on output
-D1,1,Power,TVS diode 24V,Littelfuse,SMBJ24A,SMB,24 V standoff transient clamp,0.45,0.45,Verify clamp vs fuse,SMBJ26A,Coordinate with F1 rating
-F1,1,Power,"Fuse + holder, slow-blow",Littelfuse,0312025 (candidate),5×20 / SMD holder,2 A slow-blow class,0.9,0.9,Verify rating at bring-up,02152xx SMD,Size final rating from measured load
-Q1,1,Power,Reverse-polarity PMOS,onsemi,IRLML6402 (candidate),SOT-23,P-ch MOSFET −20V class,0.6,0.6,Verify,AO3401,Gate protection resistor R-GATE in passives kit
-Y1,1,ICs & Modules,HSE crystal 25 MHz,Abracon,ABM3-25.000MHZ (candidate),3225 SMD,STM32 HSE crystal,0.35,0.35,Verify,8 MHz alt (check HSE config),Load caps C3/C4 18 pF in ceramics kit
-C1,1,Passives,Electrolytic 470µF 35V,Nichicon/Cheapatronics,UHE1V471MHD (candidate),Radial Ø10,5 V rail bulk,0.55,0.55,Verify,470µF/25V alt,Height check vs enclosure
-"C2, C3, C4",3,Passives,Ceramic caps kit (10µF / 100nF / 18pF),Murata,GRM188R61E106KA73 + 100nF,0805,Decoupling + crystal load,1.2,3.6,Shortlisted,,Line covers the 3 placed caps; buy reel extras
-"RPU1-2, R-KIT",6,Passives,"Resistor kit 0805 (4k7 pull-ups, LED/gate Rs)",Yageo,RC0805FR-074K7L etc.,0805,4k7 I2C pull-ups ×2 + series Rs,1.5,9.0,Shortlisted,,Includes LED series resistors + MOSFET gate R
-R1,1,Sensors,Current shunt 2mΩ 3W,Bourns / Vishay,CSS2H-2512R002F (candidate),2512,Kelvin 4-terminal sense,0.85,0.85,Verify value vs load,1mΩ / 5mΩ variants,Final mΩ from measured full-load current
-D2-D4,3,Passives,Status LEDs 0805 (G/A/R),Kingbright,APT2012 series,0805,PWR/ACT/FAULT indication,0.15,0.45,Shortlisted,,Each with series R from kit
-J1,1,Connectors,Power terminal 2-pos 5.08mm,Phoenix/DEGSON,KF301-2P-5.08 (candidate),Screw terminal,24 V IN,0.45,0.45,Shortlisted,,"Green, wire-entry direction per mech drawing"
-"J2, J3",2,Connectors,Bus terminals 2-pos (CAN/RS-485),DEGSON,KF301-2P-5.08,Screw terminal,CAN + Modbus segments,0.45,0.9,Shortlisted,,Blue; J2 carries 120 Ω term jumper
-J-USB,1,Connectors,USB-C receptacle,Amphenol,USB4105-GF-A (candidate),SMD USB-C,Debug console,0.85,0.85,Verify footprint,Generic USB-C 16-pin,Mid-mount height vs enclosure cutout
-J-SWD,1,Connectors,SWD header 6-pin 1.27mm,Generic,Consolidated 6-pin,1.27 mm,Programming/debug,0.25,0.25,Shortlisted,,SWDIO/SWCLK/GND/3V3
-J-GPIO,1,Connectors,Expansion header 12-pin,Generic,BLS-12 silkscreen kit,2.54 mm,Breakout/test,0.4,0.4,Shortlisted,,Labelled nets per schematic
-SW1,1,Connectors,Reset tact switch,Omron,B3U-1000P (candidate),SMD tact,NRST,0.2,0.2,Shortlisted,,
-BZ1,1,Connectors,Buzzer 5V piezo,Murata/CUI,PKM13EPY4001 (candidate),SMD piezo,Audible fault alarm,1.1,1.1,Verify drive,Magnetic buzzer + driver,Check SPL + drive current
-PS1,1,Sensors (external),Pressure transmitter 4-20mA,Generic industrial,CYG171-class (candidate),Process thread,"0-10 bar, 4-20 mA loop",18.0,18.0,Verify medium/pressure range,0-16 bar variant,Marine-rated candidate — verify datasheet + range vs engine
-TS1,1,Sensors (external),Engine temp probe PT100/NTC,Generic,PT100 probe w/ cable,Probe,Coolant/oil temperature,5.5,5.5,Verify,NTC 10k probe,Interface divider/conditioning TBD at bring-up
-PCB1,1,PCB & Mechanical,PCB fab 110×80mm 2-layer ENIG,JLCPCB-class fab,Custom design (KiCad gate),110×80 FR4,Node carrier (this design package),6.0,6.0,⛔ pending KiCad layout+ERC,4-layer spin if EMC demands,Budgetary per-piece at 5-pc fab quantity
-ENC1,1,PCB & Mechanical,Enclosure IP65 + DIN bracket,Generic IP65 box,150×110×70 candidate,IP65 box,Node housing,8.5,8.5,Verify cutouts,Smaller box if height allows,USB-C + gland positions from mech sketch
-MECH1,1,PCB & Mechanical,"Standoffs, screws, cable glands M12×2",Generic,Kit,M3 + M12 glands,Mounting + cable entry,3.6,3.6,Shortlisted,,
-CABLE1,1,PCB & Mechanical,Harness: CAN + RS485 + power (2m),Generic,Custom harness,—,Bench/field interconnect,3.0,3.0,Shortlisted,,Twisted pair for CAN/485
-LAB1,1,Lab / one-time,STM32 Nucleo dev board,STMicroelectronics,NUCLEO-F767ZI,Dev board,Bring-up reference + on-target firmware test,26.0,26.0,Buy 1 for bring-up,NUCLEO-H743ZI2,One-time lab item — excluded from per-unit cost
-LAB2,1,Lab / one-time,ESP32 DevKit,Espressif,ESP32-DevKitC,Dev board,Radio node bring-up,9.0,9.0,Buy 1 for bring-up,,One-time lab item
-LAB3,1,Lab / one-time,"Bench kit: PSU, USB cables, logic analyser",Generic,Kit,Lab,24V bench testing + protocol debug,47.0,47.0,Buy once,Saleae-clone logic analyser,One-time lab item
-"TOTAL (per unit, excl. lab)",,,,,,,,,102.35,Budgetary — verify before ordering,,"Note: excludes assembly, shipping, taxes, calibration"
-TOTAL (lab one-time),,,,,,,,,82.0,,,
+Ref,Qty,Category,Part,Manufacturer,MPN,Package,Key Specification,Unit Est INR,Line Est INR,Status,Alternate,Notes
+U1,1,ICs & Modules,MCU STM32H7,STMicroelectronics,STM32H743VIT6,LQFP-100,"480 MHz Cortex-M7, FDCAN, ADC+DMA",1188,1188,Verify pinout vs schematic,STM32F767VIT6,Confirm exact package/FT variant against PCB footprint before order
+U2,1,ICs & Modules,ESP32-WROOM-32 module,Espressif,ESP32-WROOM-32E,SMD module 18×16,"Wi-Fi/BLE, UART console, antenna keep-out",370,370,Shortlisted,ESP32-WROOM-32D,No copper under antenna area; module height drives enclosure
+U3,1,ICs & Modules,CAN FD transceiver,Texas Instruments,SN65HVD230DR,SOIC-8,"CAN FD PHY, 3.3 V",185,185,Shortlisted,TCAN1042GVDR,120 Ω termination at J2 (jumper)
+U4,1,ICs & Modules,RS-485 transceiver,Maxim/ADI,MAX3485ESA+,SOIC-8,Half-duplex Modbus RTU,141,141,Shortlisted,SN65HVD485DR,DE direction from U1 GPIO
+U5,1,Sensors,Temperature sensor,Texas Instruments,TMP117AIDR,SOT-23-5,±0.1 °C I2C temp,299,299,Shortlisted,TMP275,Engine-interface temperature
+U6,1,Sensors,Power monitor,Texas Instruments,INA226AID,SOIC-8,"I2C bus V/I/power, Kelvin sense",246,246,Shortlisted,INA219,Reads R1 shunt + bus via J-LOAD feed
+U7,1,Sensors,Accelerometer,Analog Devices,ADXL345BCCZ,LGA-14,3-axis MEMS vibration,273,273,Shortlisted,MPU-6050 (alt footprint),Vibration RMS for health score
+U8,1,ICs & Modules,USB-UART bridge,Silicon Labs,CP2102N-A01-GQFN28,QFN-28,USB-C debug console,211,211,Verify,FT232RL (alt),TX/RX to U1 DBG pins
+U9,1,Power,Isolated DC-DC 24→5V,RECOM / Morny Sun,R-50505S (candidate),SIP/DIP module,"Isolated 5 V, 1 W class",282,282,Verify isolation rating,B0505S-1W,Verify isolation voltage + pinout vs datasheet
+U10,1,Power,LDO 3.3V,Diodes Inc.,AP2112K-3.3TRG1,SOT-223,"5 V→3.3 V, 600 mA class",48,48,Shortlisted,TLV1117-33,C2 10µF on output
+D1,1,Power,TVS diode 24V,Littelfuse,SMBJ24A,SMB,24 V standoff transient clamp,40,40,Verify clamp vs fuse,SMBJ26A,Coordinate with F1 rating
+F1,1,Power,"Fuse + holder, slow-blow",Littelfuse,0312025 (candidate),5×20 / SMD holder,2 A slow-blow class,79,79,Verify rating at bring-up,02152xx SMD,Size final rating from measured load
+Q1,1,Power,Reverse-polarity PMOS,onsemi,IRLML6402 (candidate),SOT-23,P-ch MOSFET −20V class,53,53,Verify,AO3401,Gate protection resistor R-GATE in passives kit
+Y1,1,ICs & Modules,HSE crystal 25 MHz,Abracon,ABM3-25.000MHZ (candidate),3225 SMD,STM32 HSE crystal,31,31,Verify,8 MHz alt (check HSE config),Load caps C3/C4 18 pF in ceramics kit
+C1,1,Passives,Electrolytic 470µF 35V,Nichicon/Cheapatronics,UHE1V471MHD (candidate),Radial Ø10,5 V rail bulk,48,48,Verify,470µF/25V alt,Height check vs enclosure
+"C2, C3, C4",3,Passives,Ceramic caps kit (10µF / 100nF / 18pF),Murata,GRM188R61E106KA73 + 100nF,0805,Decoupling + crystal load,106,318,Shortlisted,,Line covers the 3 placed caps; buy reel extras
+"RPU1-2, R-KIT",6,Passives,"Resistor kit 0805 (4k7 pull-ups, LED/gate Rs)",Yageo,RC0805FR-074K7L etc.,0805,4k7 I2C pull-ups ×2 + series Rs,132,792,Shortlisted,,Includes LED series resistors + MOSFET gate R
+R1,1,Sensors,Current shunt 2mΩ 3W,Bourns / Vishay,CSS2H-2512R002F (candidate),2512,Kelvin 4-terminal sense,75,75,Verify value vs load,1mΩ / 5mΩ variants,Final mΩ from measured full-load current
+D2-D4,3,Passives,Status LEDs 0805 (G/A/R),Kingbright,APT2012 series,0805,PWR/ACT/FAULT indication,13,39,Shortlisted,,Each with series R from kit
+J1,1,Connectors,Power terminal 2-pos 5.08mm,Phoenix/DEGSON,KF301-2P-5.08 (candidate),Screw terminal,24 V IN,40,40,Shortlisted,,"Green, wire-entry direction per mech drawing"
+"J2, J3",2,Connectors,Bus terminals 2-pos (CAN/RS-485),DEGSON,KF301-2P-5.08,Screw terminal,CAN + Modbus segments,40,80,Shortlisted,,Blue; J2 carries 120 Ω term jumper
+J-USB,1,Connectors,USB-C receptacle,Amphenol,USB4105-GF-A (candidate),SMD USB-C,Debug console,75,75,Verify footprint,Generic USB-C 16-pin,Mid-mount height vs enclosure cutout
+J-SWD,1,Connectors,SWD header 6-pin 1.27mm,Generic,Consolidated 6-pin,1.27 mm,Programming/debug,22,22,Shortlisted,,SWDIO/SWCLK/GND/3V3
+J-GPIO,1,Connectors,Expansion header 12-pin,Generic,BLS-12 silkscreen kit,2.54 mm,Breakout/test,35,35,Shortlisted,,Labelled nets per schematic
+SW1,1,Connectors,Reset tact switch,Omron,B3U-1000P (candidate),SMD tact,NRST,18,18,Shortlisted,,
+BZ1,1,Connectors,Buzzer 5V piezo,Murata/CUI,PKM13EPY4001 (candidate),SMD piezo,Audible fault alarm,97,97,Verify drive,Magnetic buzzer + driver,Check SPL + drive current
+PS1,1,Sensors (external),Pressure transmitter 4-20mA,Generic industrial,CYG171-class (candidate),Process thread,"0-10 bar, 4-20 mA loop",1584,1584,Verify medium/pressure range,0-16 bar variant,Marine-rated candidate — verify datasheet + range vs engine
+TS1,1,Sensors (external),Engine temp probe PT100/NTC,Generic,PT100 probe w/ cable,Probe,Coolant/oil temperature,484,484,Verify,NTC 10k probe,Interface divider/conditioning TBD at bring-up
+PCB1,1,PCB & Mechanical,PCB fab 110×80mm 2-layer ENIG,JLCPCB-class fab,Custom design (KiCad gate),110×80 FR4,Node carrier (this design package),528,528,⛔ pending KiCad layout+ERC,4-layer spin if EMC demands,Budgetary per-piece at 5-pc fab quantity
+ENC1,1,PCB & Mechanical,Enclosure IP65 + DIN bracket,Generic IP65 box,150×110×70 candidate,IP65 box,Node housing,748,748,Verify cutouts,Smaller box if height allows,USB-C + gland positions from mech sketch
+MECH1,1,PCB & Mechanical,"Standoffs, screws, cable glands M12×2",Generic,Kit,M3 + M12 glands,Mounting + cable entry,317,317,Shortlisted,,
+CABLE1,1,PCB & Mechanical,Harness: CAN + RS485 + power (2m),Generic,Custom harness,—,Bench/field interconnect,264,264,Shortlisted,,Twisted pair for CAN/485
+LAB1,1,Lab / one-time,STM32 Nucleo dev board,STMicroelectronics,NUCLEO-F767ZI,Dev board,Bring-up reference + on-target firmware test,2288,2288,Buy 1 for bring-up,NUCLEO-H743ZI2,One-time lab item — excluded from per-unit cost
+LAB2,1,Lab / one-time,ESP32 DevKit,Espressif,ESP32-DevKitC,Dev board,Radio node bring-up,792,792,Buy 1 for bring-up,,One-time lab item
+LAB3,1,Lab / one-time,"Bench kit: PSU, USB cables, logic analyser",Generic,Kit,Lab,24V bench testing + protocol debug,4136,4136,Buy once,Saleae-clone logic analyser,One-time lab item
+"TOTAL (per unit, excl. lab)",,,,,,,,,9010,Budgetary — verify before ordering,,"Note: excludes assembly, shipping, taxes, calibration"
+TOTAL (lab one-time),,,,,,,,,7216,,,

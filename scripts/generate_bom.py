@@ -1,6 +1,8 @@
 """Single source of truth for the NAUTILUS EDGE BOM.
 Generates: hardware/bom/NAUTILUS_EDGE_BOM.csv, .xlsx, and frontend/src/lib/bomdata.ts.
-Prices are BUDGETARY 1-off planning estimates (USD) — verify with supplier before ordering.
+Prices are BUDGETARY 1-off planning estimates. Row prices below are USD-base figures
+converted to INR at USD_TO_INR (planning rate) for all outputs — verify with suppliers
+(Robu / Electronica / Amazon.in / DigiKey IN / local Bengaluru market) before ordering.
 Run: python3 scripts/generate_bom.py"""
 import csv, json
 from pathlib import Path
@@ -44,26 +46,28 @@ ROWS = [
  ("LAB3",1,"Lab / one-time","Bench kit: PSU, USB cables, logic analyser","Generic","Kit","Lab","24V bench testing + protocol debug",47.00,"Buy once","Saleae-clone logic analyser","One-time lab item"),
 ]
 LAB = "Lab / one-time"
-def money(x): return round(float(x),2)
+USD_TO_INR = 88  # planning conversion rate 1 USD = 88 INR (state-your-rate, not a live quote)
+def money(x): return int(round(float(x) * USD_TO_INR))  # USD-base -> INR (whole rupees)
+def inr(usd): return int(round(float(usd) * USD_TO_INR))
 def main():
     bomdir = ROOT/"hardware"/"bom"; bomdir.mkdir(parents=True, exist_ok=True)
     # CSV
     csvpath = bomdir/"NAUTILUS_EDGE_BOM.csv"
     with open(csvpath,"w",newline="") as f:
         w=csv.writer(f)
-        w.writerow(["Ref","Qty","Category","Part","Manufacturer","MPN","Package","Key Specification","Unit Est USD","Line Est USD","Status","Alternate","Notes"])
+        w.writerow(["Ref","Qty","Category","Part","Manufacturer","MPN","Package","Key Specification","Unit Est INR","Line Est INR","Status","Alternate","Notes"])
         for r in ROWS:
-            w.writerow([r[0],r[1],r[2],r[3],r[4],r[5],r[6],r[7],money(r[8]),money(r[1]*r[8]),r[9],r[10],r[11]])
-        unit_total=sum(r[1]*r[8] for r in ROWS if r[2]!=LAB); lab_total=sum(r[1]*r[8] for r in ROWS if r[2]==LAB)
-        w.writerow(["TOTAL (per unit, excl. lab)","","","","","","","","",money(unit_total),"Budgetary — verify before ordering","","Note: excludes assembly, shipping, taxes, calibration"])
-        w.writerow(["TOTAL (lab one-time)","","","","","","","","",money(lab_total),"","",""])
+            w.writerow([r[0],r[1],r[2],r[3],r[4],r[5],r[6],r[7],inr(r[8]),r[1]*inr(r[8]),r[9],r[10],r[11]])
+        unit_total=sum(r[1]*inr(r[8]) for r in ROWS if r[2]!=LAB); lab_total=sum(r[1]*inr(r[8]) for r in ROWS if r[2]==LAB)
+        w.writerow(["TOTAL (per unit, excl. lab)","","","","","","","","",unit_total,"Budgetary — verify before ordering","","Note: excludes assembly, shipping, taxes, calibration"])
+        w.writerow(["TOTAL (lab one-time)","","","","","","","","",lab_total,"","",""])
     # XLSX
     from openpyxl import Workbook
     from openpyxl.styles import Font, PatternFill, Alignment, Border, Side
     from openpyxl.utils import get_column_letter
     wb=Workbook(); ws=wb.active; ws.title="NAUTILUS EDGE BOM"
     head=PatternFill("solid", fgColor="0A3450"); thin=Side(style="thin", color="B0BEC5"); border=Border(left=thin,right=thin,top=thin,bottom=thin)
-    headers=["Ref","Qty","Category","Part","Manufacturer","MPN","Package","Key Specification","Unit Est USD","Line Est USD","Status","Alternate","Notes"]
+    headers=["Ref","Qty","Category","Part","Manufacturer","MPN","Package","Key Specification","Unit Est INR","Line Est INR","Status","Alternate","Notes"]
     ws.append(["NAUTILUS EDGE — Bill of Materials (prototype node) — BUDGETARY ESTIMATES, VERIFY BEFORE ORDERING"])
     ws.merge_cells(start_row=1,start_column=1,end_row=1,end_column=len(headers))
     ws["A1"].font=Font(bold=True,size=13,color="06283D")
@@ -71,17 +75,17 @@ def main():
     for c in range(1,len(headers)+1):
         cell=ws.cell(row=2,column=c); cell.font=Font(bold=True,color="FFFFFF"); cell.fill=head; cell.alignment=Alignment(horizontal="center",wrap_text=True); cell.border=border
     for r in ROWS:
-        ws.append([r[0],r[1],r[2],r[3],r[4],r[5],r[6],r[7],money(r[8]),money(r[1]*r[8]),r[9],r[10],r[11]])
+        ws.append([r[0],r[1],r[2],r[3],r[4],r[5],r[6],r[7],inr(r[8]),r[1]*inr(r[8]),r[9],r[10],r[11]])
         row=ws.max_row
         for c in range(1,len(headers)+1):
             cell=ws.cell(row=row,column=c); cell.border=border; cell.alignment=Alignment(vertical="center",wrap_text=(c in (8,13)))
-            if c in (9,10): cell.number_format='"$"#,##0.00'
-    ws.append(["TOTAL per unit (excl. lab items)","","","","","","","","",money(unit_total),"","","Excludes assembly/shipping/tax/calibration"])
-    ws.append(["TOTAL lab one-time","","","","","","","","",money(lab_total),"","",""])
+            if c in (9,10): cell.number_format='"₹"#,##0'
+    ws.append(["TOTAL per unit (excl. lab items)","","","","","","","","",unit_total,"","","Excludes assembly/shipping/tax/calibration"])
+    ws.append(["TOTAL lab one-time","","","","","","","","",lab_total,"","",""])
     for rr in (ws.max_row-1, ws.max_row):
         for c in range(1,len(headers)+1):
             cell=ws.cell(row=rr,column=c); cell.font=Font(bold=True); cell.fill=PatternFill("solid",fgColor="DDEBF7"); cell.border=border
-            if c==10: cell.number_format='"$"#,##0.00'
+            if c==10: cell.number_format='"₹"#,##0'
     widths=[13,6,17,34,20,28,17,36,13,13,19,24,42]
     for i,wd in enumerate(widths,1): ws.column_dimensions[get_column_letter(i)].width=wd
     ws.freeze_panes="A3"; ws.auto_filter.ref=f"A2:M{2+len(ROWS)}"
@@ -89,12 +93,12 @@ def main():
     ws.print_title_rows="1:2"
     wb.save(bomdir/"NAUTILUS_EDGE_BOM.xlsx")
     # TS data for frontend
-    ts = "/* AUTO-GENERATED from scripts/generate_bom.py — edit there, then regenerate. Prices: budgetary USD estimates. */\n"
+    ts = "/* AUTO-GENERATED from scripts/generate_bom.py — edit there, then regenerate. Prices: budgetary INR estimates (USD-base x 88). */\n"
     ts += "export interface BOMRow { ref:string; qty:number; cat:string; part:string; mfr:string; mpn:string; pkg:string; spec:string; unit:number; status:string; alt:string; notes:string }\n"
     ts += "export const BOM_ROWS: BOMRow[] = " + json.dumps([
-        {"ref":r[0],"qty":r[1],"cat":r[2],"part":r[3],"mfr":r[4],"mpn":r[5],"pkg":r[6],"spec":r[7],"unit":r[8],"status":r[9],"alt":r[10],"notes":r[11]} for r in ROWS], indent=1) + ";\n"
+        {"ref":r[0],"qty":r[1],"cat":r[2],"part":r[3],"mfr":r[4],"mpn":r[5],"pkg":r[6],"spec":r[7],"unit":money(r[8]),"status":r[9],"alt":r[10],"notes":r[11]} for r in ROWS], indent=1) + ";\n"
     out = ROOT/"frontend"/"src"/"lib"/"bomdata.ts"; out.write_text(ts)
     total_parts=sum(r[1] for r in ROWS if r[2]!=LAB)
-    print(f"rows={len(ROWS)} per-unit=${unit_total:.2f} lab=${lab_total:.2f} parts_per_unit={total_parts}")
+    print(f"rows={len(ROWS)} per-unit=INR {unit_total} lab=INR {lab_total} parts_per_unit={total_parts}")
     print("wrote", csvpath, bomdir/"NAUTILUS_EDGE_BOM.xlsx", out)
 if __name__=="__main__": main()

@@ -4,7 +4,7 @@ import { Badge, Card, Stat } from '../components/ui';
 
 const LAB = 'Lab / one-time';
 const CATS = ['All', ...Array.from(new Set(BOM_ROWS.map(r => r.cat)))];
-const money = (n: number) => `$${n.toFixed(2)}`;
+const money = (n: number) => `₹${Math.round(n).toLocaleString('en-IN')}`;
 type SortKey = 'ref' | 'line-desc' | 'qty-desc' | 'name';
 
 export function BOMPage() {
@@ -35,8 +35,8 @@ export function BOMPage() {
 
   const exportCsv = () => {
     const esc = (v: string | number) => `"${String(v).replace(/"/g, '""')}"`;
-    const lines = ['Ref,Qty,Category,Part,Manufacturer,MPN,Package,Key Specification,Unit Est USD,Line Est USD,Status,Alternate,Notes'];
-    filtered.forEach(r => lines.push([r.ref, r.qty * boards, r.cat, r.part, r.mfr, r.mpn, r.pkg, r.spec, r.unit.toFixed(2), (r.qty * boards * r.unit).toFixed(2), r.status, r.alt, r.notes].map(esc).join(',')));
+    const lines = ['Ref,Qty,Category,Part,Manufacturer,MPN,Package,Key Specification,Unit Est INR,Line Est INR,Status,Alternate,Notes'];
+    filtered.forEach(r => lines.push([r.ref, r.qty * boards, r.cat, r.part, r.mfr, r.mpn, r.pkg, r.spec, Math.round(r.unit), Math.round(r.qty * boards * r.unit), r.status, r.alt, r.notes].map(esc).join(',')));
     lines.push(`"BUDGETARY ESTIMATES — verify before ordering, boards=${boards}"`);
     const blob = new Blob([lines.join('\n')], { type: 'text/csv' });
     const u = URL.createObjectURL(blob); const a = document.createElement('a'); a.href = u; a.download = 'nautilus-edge-bom.csv'; a.click(); URL.revokeObjectURL(u);
@@ -45,7 +45,7 @@ export function BOMPage() {
   return <div>
     <h2 className="pageh">Bill of Materials</h2>
     <p className="sub">Prototype node BOM — every line from the schematic/PCB design package, with manufacturer part numbers, alternates, and budgetary pricing. Single source of truth: <code>scripts/generate_bom.py</code> (regenerates the CSV, Excel and this page's data together).</p>
-    <div className="banner warnb">Prices are <b>budgetary 1-off planning estimates in USD</b> — confirm availability and pricing with suppliers at order time. Excludes assembly, shipping, taxes and calibration. Verify every MPN against its datasheet and the KiCad footprint before ordering (see <code>hardware/docs/bringup_checklist.md</code>).</div>
+    <div className="banner warnb">Prices are <b>budgetary 1-off planning estimates in INR</b> (USD-base figures converted at ₹88 = $1 planning rate) — confirm availability and live pricing with Indian suppliers (Robu, Electronica, Amazon.in, DigiKey/Mouser India, or the Bengaluru market) before ordering. Excludes assembly, shipping, taxes and calibration. Verify every MPN against its datasheet and the KiCad footprint before ordering (see <code>hardware/docs/bringup_checklist.md</code>).</div>
     <div className="grid4">
       <Stat label="Per-unit estimate" value={money(unitTotal)} sub="excl. lab items, assembly & shipping" />
       <Stat label="Lab one-time" value={money(labTotal)} sub="dev boards + bench kit, buy once" />

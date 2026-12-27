@@ -6,10 +6,10 @@
 
 **Regenerate:** `python3 scripts/generate_bom.py`
 
-## Headline numbers (budgetary, 1-off planning estimates — verify before ordering)
-- **Per-unit BOM cost: $102.35** (32 lines, 42 parts/node) — excludes assembly, shipping, taxes, calibration
-- **Lab one-time: $82.00** (Nucleo-F767ZI, ESP32-DevKitC, bench kit)
-- Largest lines: external pressure transmitter $18, STM32H743 $13.50, enclosure $8.50, PCB fab (5-pc rate) $6, temp probe $5.50
+## Headline numbers (budgetary INR, 1-off planning estimates converted at ₹88/$1 — verify before ordering)
+- **Per-unit BOM cost: ₹9,010** (32 lines, 42 parts/node) — excludes assembly, shipping, taxes, calibration
+- **Lab one-time: ₹7,216** (Nucleo-F767ZI, ESP32-DevKitC, bench kit)
+- Largest lines: external pressure transmitter ₹1,584, STM32H743 ₹1,188, enclosure ₹748, PCB fab (5-pc rate) ₹528, temp probe ₹484
 
 ## Notes
 - Refs align with the circuit schematic + 3D PCB pages (U1 STM32H7, U2 ESP32-WROOM-32E, U3 CAN FD, U4 RS-485, U5 TMP117, U6 INA226, U7 ADXL345, U8 CP2102N, U9 DC-DC, U10 LDO).

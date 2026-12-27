@@ -1,4 +1,4 @@
-/* AUTO-GENERATED from scripts/generate_bom.py — edit there, then regenerate. Prices: budgetary USD estimates. */
+/* AUTO-GENERATED from scripts/generate_bom.py — edit there, then regenerate. Prices: budgetary INR estimates (USD-base x 88). */
 export interface BOMRow { ref:string; qty:number; cat:string; part:string; mfr:string; mpn:string; pkg:string; spec:string; unit:number; status:string; alt:string; notes:string }
 export const BOM_ROWS: BOMRow[] = [
  {
@@ -10,7 +10,7 @@ export const BOM_ROWS: BOMRow[] = [
   "mpn": "STM32H743VIT6",
   "pkg": "LQFP-100",
   "spec": "480 MHz Cortex-M7, FDCAN, ADC+DMA",
-  "unit": 13.5,
+  "unit": 1188,
   "status": "Verify pinout vs schematic",
   "alt": "STM32F767VIT6",
   "notes": "Confirm exact package/FT variant against PCB footprint before order"
@@ -24,7 +24,7 @@ export const BOM_ROWS: BOMRow[] = [
   "mpn": "ESP32-WROOM-32E",
   "pkg": "SMD module 18\u00d716",
   "spec": "Wi-Fi/BLE, UART console, antenna keep-out",
-  "unit": 4.2,
+  "unit": 370,
   "status": "Shortlisted",
   "alt": "ESP32-WROOM-32D",
   "notes": "No copper under antenna area; module height drives enclosure"
@@ -38,7 +38,7 @@ export const BOM_ROWS: BOMRow[] = [
   "mpn": "SN65HVD230DR",
   "pkg": "SOIC-8",
   "spec": "CAN FD PHY, 3.3 V",
-  "unit": 2.1,
+  "unit": 185,
   "status": "Shortlisted",
   "alt": "TCAN1042GVDR",
   "notes": "120 \u03a9 termination at J2 (jumper)"
@@ -52,7 +52,7 @@ export const BOM_ROWS: BOMRow[] = [
   "mpn": "MAX3485ESA+",
   "pkg": "SOIC-8",
   "spec": "Half-duplex Modbus RTU",
-  "unit": 1.6,
+  "unit": 141,
   "status": "Shortlisted",
   "alt": "SN65HVD485DR",
   "notes": "DE direction from U1 GPIO"
@@ -66,7 +66,7 @@ export const BOM_ROWS: BOMRow[] = [
   "mpn": "TMP117AIDR",
   "pkg": "SOT-23-5",
   "spec": "\u00b10.1 \u00b0C I2C temp",
-  "unit": 3.4,
+  "unit": 299,
   "status": "Shortlisted",
   "alt": "TMP275",
   "notes": "Engine-interface temperature"
@@ -80,7 +80,7 @@ export const BOM_ROWS: BOMRow[] = [
   "mpn": "INA226AID",
   "pkg": "SOIC-8",
   "spec": "I2C bus V/I/power, Kelvin sense",
-  "unit": 2.8,
+  "unit": 246,
   "status": "Shortlisted",
   "alt": "INA219",
   "notes": "Reads R1 shunt + bus via J-LOAD feed"
@@ -94,7 +94,7 @@ export const BOM_ROWS: BOMRow[] = [
   "mpn": "ADXL345BCCZ",
   "pkg": "LGA-14",
   "spec": "3-axis MEMS vibration",
-  "unit": 3.1,
+  "unit": 273,
   "status": "Shortlisted",
   "alt": "MPU-6050 (alt footprint)",
   "notes": "Vibration RMS for health score"
@@ -108,7 +108,7 @@ export const BOM_ROWS: BOMRow[] = [
   "mpn": "CP2102N-A01-GQFN28",
   "pkg": "QFN-28",
   "spec": "USB-C debug console",
-  "unit": 2.4,
+  "unit": 211,
   "status": "Verify",
   "alt": "FT232RL (alt)",
   "notes": "TX/RX to U1 DBG pins"
@@ -122,7 +122,7 @@ export const BOM_ROWS: BOMRow[] = [
   "mpn": "R-50505S (candidate)",
   "pkg": "SIP/DIP module",
   "spec": "Isolated 5 V, 1 W class",
-  "unit": 3.2,
+  "unit": 282,
   "status": "Verify isolation rating",
   "alt": "B0505S-1W",
   "notes": "Verify isolation voltage + pinout vs datasheet"
@@ -136,7 +136,7 @@ export const BOM_ROWS: BOMRow[] = [
   "mpn": "AP2112K-3.3TRG1",
   "pkg": "SOT-223",
   "spec": "5 V\u21923.3 V, 600 mA class",
-  "unit": 0.55,
+  "unit": 48,
   "status": "Shortlisted",
   "alt": "TLV1117-33",
   "notes": "C2 10\u00b5F on output"
@@ -150,7 +150,7 @@ export const BOM_ROWS: BOMRow[] = [
   "mpn": "SMBJ24A",
   "pkg": "SMB",
   "spec": "24 V standoff transient clamp",
-  "unit": 0.45,
+  "unit": 40,
   "status": "Verify clamp vs fuse",
   "alt": "SMBJ26A",
   "notes": "Coordinate with F1 rating"
@@ -164,7 +164,7 @@ export const BOM_ROWS: BOMRow[] = [
   "mpn": "0312025 (candidate)",
   "pkg": "5\u00d720 / SMD holder",
   "spec": "2 A slow-blow class",
-  "unit": 0.9,
+  "unit": 79,
   "status": "Verify rating at bring-up",
   "alt": "02152xx SMD",
   "notes": "Size final rating from measured load"
@@ -178,7 +178,7 @@ export const BOM_ROWS: BOMRow[] = [
   "mpn": "IRLML6402 (candidate)",
   "pkg": "SOT-23",
   "spec": "P-ch MOSFET \u221220V class",
-  "unit": 0.6,
+  "unit": 53,
   "status": "Verify",
   "alt": "AO3401",
   "notes": "Gate protection resistor R-GATE in passives kit"
@@ -192,7 +192,7 @@ export const BOM_ROWS: BOMRow[] = [
   "mpn": "ABM3-25.000MHZ (candidate)",
   "pkg": "3225 SMD",
   "spec": "STM32 HSE crystal",
-  "unit": 0.35,
+  "unit": 31,
   "status": "Verify",
   "alt": "8 MHz alt (check HSE config)",
   "notes": "Load caps C3/C4 18 pF in ceramics kit"
@@ -206,7 +206,7 @@ export const BOM_ROWS: BOMRow[] = [
   "mpn": "UHE1V471MHD (candidate)",
   "pkg": "Radial \u00d810",
   "spec": "5 V rail bulk",
-  "unit": 0.55,
+  "unit": 48,
   "status": "Verify",
   "alt": "470\u00b5F/25V alt",
   "notes": "Height check vs enclosure"
@@ -220,7 +220,7 @@ export const BOM_ROWS: BOMRow[] = [
   "mpn": "GRM188R61E106KA73 + 100nF",
   "pkg": "0805",
   "spec": "Decoupling + crystal load",
-  "unit": 1.2,
+  "unit": 106,
   "status": "Shortlisted",
   "alt": "",
   "notes": "Line covers the 3 placed caps; buy reel extras"
@@ -234,7 +234,7 @@ export const BOM_ROWS: BOMRow[] = [
   "mpn": "RC0805FR-074K7L etc.",
   "pkg": "0805",
   "spec": "4k7 I2C pull-ups \u00d72 + series Rs",
-  "unit": 1.5,
+  "unit": 132,
   "status": "Shortlisted",
   "alt": "",
   "notes": "Includes LED series resistors + MOSFET gate R"
@@ -248,7 +248,7 @@ export const BOM_ROWS: BOMRow[] = [
   "mpn": "CSS2H-2512R002F (candidate)",
   "pkg": "2512",
   "spec": "Kelvin 4-terminal sense",
-  "unit": 0.85,
+  "unit": 75,
   "status": "Verify value vs load",
   "alt": "1m\u03a9 / 5m\u03a9 variants",
   "notes": "Final m\u03a9 from measured full-load current"
@@ -262,7 +262,7 @@ export const BOM_ROWS: BOMRow[] = [
   "mpn": "APT2012 series",
   "pkg": "0805",
   "spec": "PWR/ACT/FAULT indication",
-  "unit": 0.15,
+  "unit": 13,
   "status": "Shortlisted",
   "alt": "",
   "notes": "Each with series R from kit"
@@ -276,7 +276,7 @@ export const BOM_ROWS: BOMRow[] = [
   "mpn": "KF301-2P-5.08 (candidate)",
   "pkg": "Screw terminal",
   "spec": "24 V IN",
-  "unit": 0.45,
+  "unit": 40,
   "status": "Shortlisted",
   "alt": "",
   "notes": "Green, wire-entry direction per mech drawing"
@@ -290,7 +290,7 @@ export const BOM_ROWS: BOMRow[] = [
   "mpn": "KF301-2P-5.08",
   "pkg": "Screw terminal",
   "spec": "CAN + Modbus segments",
-  "unit": 0.45,
+  "unit": 40,
   "status": "Shortlisted",
   "alt": "",
   "notes": "Blue; J2 carries 120 \u03a9 term jumper"
@@ -304,7 +304,7 @@ export const BOM_ROWS: BOMRow[] = [
   "mpn": "USB4105-GF-A (candidate)",
   "pkg": "SMD USB-C",
   "spec": "Debug console",
-  "unit": 0.85,
+  "unit": 75,
   "status": "Verify footprint",
   "alt": "Generic USB-C 16-pin",
   "notes": "Mid-mount height vs enclosure cutout"
@@ -318,7 +318,7 @@ export const BOM_ROWS: BOMRow[] = [
   "mpn": "Consolidated 6-pin",
   "pkg": "1.27 mm",
   "spec": "Programming/debug",
-  "unit": 0.25,
+  "unit": 22,
   "status": "Shortlisted",
   "alt": "",
   "notes": "SWDIO/SWCLK/GND/3V3"
@@ -332,7 +332,7 @@ export const BOM_ROWS: BOMRow[] = [
   "mpn": "BLS-12 silkscreen kit",
   "pkg": "2.54 mm",
   "spec": "Breakout/test",
-  "unit": 0.4,
+  "unit": 35,
   "status": "Shortlisted",
   "alt": "",
   "notes": "Labelled nets per schematic"
@@ -346,7 +346,7 @@ export const BOM_ROWS: BOMRow[] = [
   "mpn": "B3U-1000P (candidate)",
   "pkg": "SMD tact",
   "spec": "NRST",
-  "unit": 0.2,
+  "unit": 18,
   "status": "Shortlisted",
   "alt": "",
   "notes": ""
@@ -360,7 +360,7 @@ export const BOM_ROWS: BOMRow[] = [
   "mpn": "PKM13EPY4001 (candidate)",
   "pkg": "SMD piezo",
   "spec": "Audible fault alarm",
-  "unit": 1.1,
+  "unit": 97,
   "status": "Verify drive",
   "alt": "Magnetic buzzer + driver",
   "notes": "Check SPL + drive current"
@@ -374,7 +374,7 @@ export const BOM_ROWS: BOMRow[] = [
   "mpn": "CYG171-class (candidate)",
   "pkg": "Process thread",
   "spec": "0-10 bar, 4-20 mA loop",
-  "unit": 18.0,
+  "unit": 1584,
   "status": "Verify medium/pressure range",
   "alt": "0-16 bar variant",
   "notes": "Marine-rated candidate \u2014 verify datasheet + range vs engine"
@@ -388,7 +388,7 @@ export const BOM_ROWS: BOMRow[] = [
   "mpn": "PT100 probe w/ cable",
   "pkg": "Probe",
   "spec": "Coolant/oil temperature",
-  "unit": 5.5,
+  "unit": 484,
   "status": "Verify",
   "alt": "NTC 10k probe",
   "notes": "Interface divider/conditioning TBD at bring-up"
@@ -402,7 +402,7 @@ export const BOM_ROWS: BOMRow[] = [
   "mpn": "Custom design (KiCad gate)",
   "pkg": "110\u00d780 FR4",
   "spec": "Node carrier (this design package)",
-  "unit": 6.0,
+  "unit": 528,
   "status": "\u26d4 pending KiCad layout+ERC",
   "alt": "4-layer spin if EMC demands",
   "notes": "Budgetary per-piece at 5-pc fab quantity"
@@ -416,7 +416,7 @@ export const BOM_ROWS: BOMRow[] = [
   "mpn": "150\u00d7110\u00d770 candidate",
   "pkg": "IP65 box",
   "spec": "Node housing",
-  "unit": 8.5,
+  "unit": 748,
   "status": "Verify cutouts",
   "alt": "Smaller box if height allows",
   "notes": "USB-C + gland positions from mech sketch"
@@ -430,7 +430,7 @@ export const BOM_ROWS: BOMRow[] = [
   "mpn": "Kit",
   "pkg": "M3 + M12 glands",
   "spec": "Mounting + cable entry",
-  "unit": 3.6,
+  "unit": 317,
   "status": "Shortlisted",
   "alt": "",
   "notes": ""
@@ -444,7 +444,7 @@ export const BOM_ROWS: BOMRow[] = [
   "mpn": "Custom harness",
   "pkg": "\u2014",
   "spec": "Bench/field interconnect",
-  "unit": 3.0,
+  "unit": 264,
   "status": "Shortlisted",
   "alt": "",
   "notes": "Twisted pair for CAN/485"
@@ -458,7 +458,7 @@ export const BOM_ROWS: BOMRow[] = [
   "mpn": "NUCLEO-F767ZI",
   "pkg": "Dev board",
   "spec": "Bring-up reference + on-target firmware test",
-  "unit": 26.0,
+  "unit": 2288,
   "status": "Buy 1 for bring-up",
   "alt": "NUCLEO-H743ZI2",
   "notes": "One-time lab item \u2014 excluded from per-unit cost"
@@ -472,7 +472,7 @@ export const BOM_ROWS: BOMRow[] = [
   "mpn": "ESP32-DevKitC",
   "pkg": "Dev board",
   "spec": "Radio node bring-up",
-  "unit": 9.0,
+  "unit": 792,
   "status": "Buy 1 for bring-up",
   "alt": "",
   "notes": "One-time lab item"
@@ -486,7 +486,7 @@ export const BOM_ROWS: BOMRow[] = [
   "mpn": "Kit",
   "pkg": "Lab",
   "spec": "24V bench testing + protocol debug",
-  "unit": 47.0,
+  "unit": 4136,
   "status": "Buy once",
   "alt": "Saleae-clone logic analyser",
   "notes": "One-time lab item"
