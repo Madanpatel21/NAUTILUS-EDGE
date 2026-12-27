@@ -8,6 +8,7 @@ Status key: ✅ done+tested · 🟡 simulated/partial · ⏳ planned · ⛔ lack
 | RTOS task model + POSIX sim | ✅ | `nautilus_rtos_sim`: normal 100/100 frames; stall → supervisor reset = 1 (CTest) |
 | Virtual sensors + fault injection | ✅ | firmware + twin modes |
 | Protocols (Modbus/CAN/UART/SPI/I2C/MQTT sim) | ✅ | pytest |
+| OPC UA + Sparkplug B uplink | ✅ sim | Sparkplug codec/edge/host (births, seq/bdSeq, alias store) + asyncua OPC UA server w/ client-read test (optional dep, importorskip) | `protocols/nautilus_proto/sparkplug.py`, `gateway/nautilus_gateway/opcua_server.py` |
 | Marine protocols: J1939 + NMEA 2000 + 0183 | ✅ sim profile | EEC1/EFL/DM1-over-BAM, address claim/request, TP+fast-packet reassembly, GNSS/COG/engine PGNs; twin bridge (fault→DM1 SPN110). 15 tests; verify SPN layouts vs J1939-71 before real ECU interop | `protocols/nautilus_proto/{j1939,nmea2000,marine_bridge}.py` |
 | Real MQTT adapter (paho) | 🟡 code + offline tests; live publish untested w/o broker | B4 |
 | Linux gateway sim | ✅ | SQLite buffering, watchdog kicks |
@@ -30,7 +31,7 @@ Status key: ✅ done+tested · 🟡 simulated/partial · ⏳ planned · ⛔ lack
 | Benchmarks | ✅ measured | docs/benchmarks.json |
 | GitHub remote push | ⛔ needs maintainer credentials | B9 |
 
-| Roadmap H1/H2/H3 proposals | ⏳ planned (nothing implemented yet) | OPC UA + Sparkplug B, signed OTA sim, physics twin v2, TSDB/OTel, offline LLM copilot demo, Zephyr/QEMU CI, IACS E26/E27 mapping — see `docs/ROADMAP.md` |
+| Roadmap H1/H2/H3 proposals | ⏳ planned (nothing implemented yet) | signed OTA sim, physics twin v2, TSDB/OTel, offline LLM copilot demo, Zephyr/QEMU CI, IACS E26/E27 mapping — see `docs/ROADMAP.md` |
 
 ## Release status
 v0.9.0-sim: **software-complete simulation release**. Not hardware-validated. See ACCEPTANCE_REPORT.
