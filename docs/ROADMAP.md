@@ -9,7 +9,7 @@
 | # | Item | Horizon | Why first |
 |---|------|---------|-----------|
 | 1 | Int8 quantization of the edge forest (+ TFLite Micro export option) | H1 | ✅ Done 2026-12-27: int8 forest 9,330 B est. flash (vs 29,856 B float32), F1 0.9706 vs 0.9707; int16 variant identical F1/100% agreement; distilled MLP → int8 `.tflite` 4,576 B. MCU latency/RAM still TBD on target (B6) |
-| 2 | Marine protocol pack: **SAE J1939 + NMEA 2000** simulators | H1 | Real marine engines speak J1939/NMEA 2000, not generic CAN — this makes the twin credible to a marine engineer |
+| 2 | Marine protocol pack: **SAE J1939 + NMEA 2000** simulators | H1 | ✅ Done 2026-12-27: J1939 (EEC1/EEC2, EFL/P1, DM1-over-BAM, address claim/request/ACK, TP reassembly) + NMEA 2000 (engine rapid/static fast-packet, COG/SOG, GNSS, system time) + NMEA 0183 (GGA/RMC); twin bridge maps asset state↔bus, fault→DM1. 15 new tests |
 | 3 | **OPC UA + MQTT Sparkplug B** gateway uplink (Unified Namespace) | H1 | The modern plant/fleet integration standard; replaces ad-hoc MQTT topics with payloads + birth/death certificates |
 | 4 | **Signed OTA + fleet management** sim (A/B partitions, rollback, cert expiry) | H1 | Pairs with the existing HMAC/security module; ships can't be physically visited to update firmware |
 | 5 | Physics-based engine sim v2 + hybrid twin (propeller law, fuel/CII estimator) | H1 | Upgrades synthetic data from random-walk to physics; adds EU MRV / FuelEU / IMO CII reporting estimates |
@@ -29,7 +29,7 @@
 - **Watchdog + brownout/power-fail handling** in RTOS sim (24 V marine supplies dip during starter cranking — a real-world edge case). Effort: S
 
 ### Protocols / interoperability
-- **SAE J1939** (engine ECU standard on CAN: RPM, boost, coolant, oil pressure PGNs) + **NMEA 2000** (IEC 61162-3 PGNs on CAN FD-capable buses) simulators feeding the twin. Effort: M
+- ✅ **SAE J1939 + NMEA 2000** simulators feeding the twin (`protocols/nautilus_proto/j1939.py`, `nmea2000.py`, `marine_bridge.py`). Done 2026-12-27 — verify SPN layouts vs J1939-71 before real-ECU interop (simulator profile).
 - **OPC UA server** (asyncua) on the gateway with a proper information model (machinery objects per OPC 30000-series style naming), plus **Sparkplug B** MQTT payloads with NBIRTH/DBIRTH certificates. Effort: M
 - **CAN XL / CAN FD** frame extensions in the bus sim (larger data fields for modern ECUs). Effort: S
 - **Modbus TCP + OPC UA PubSub** variants next to existing Modbus RTU sim. Effort: S
