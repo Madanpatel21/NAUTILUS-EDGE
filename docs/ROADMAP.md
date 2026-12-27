@@ -11,7 +11,7 @@
 | 1 | Int8 quantization of the edge forest (+ TFLite Micro export option) | H1 | ✅ Done 2026-12-27: int8 forest 9,330 B est. flash (vs 29,856 B float32), F1 0.9706 vs 0.9707; int16 variant identical F1/100% agreement; distilled MLP → int8 `.tflite` 4,576 B. MCU latency/RAM still TBD on target (B6) |
 | 2 | Marine protocol pack: **SAE J1939 + NMEA 2000** simulators | H1 | ✅ Done 2026-12-27: J1939 (EEC1/EEC2, EFL/P1, DM1-over-BAM, address claim/request/ACK, TP reassembly) + NMEA 2000 (engine rapid/static fast-packet, COG/SOG, GNSS, system time) + NMEA 0183 (GGA/RMC); twin bridge maps asset state↔bus, fault→DM1. 15 new tests |
 | 3 | **OPC UA + MQTT Sparkplug B** gateway uplink (Unified Namespace) | H1 | ✅ Done 2026-12-27: Sparkplug B codec+edge node+host (births/deaths/seq/bdSeq, alias resolution) on in-process broker; OPC UA server (asyncua) exposing twin assets, client-read verified. Optional deps (asyncua) not in core requirements |
-| 4 | **Signed OTA + fleet management** sim (A/B partitions, rollback, cert expiry) | H1 | Pairs with the existing HMAC/security module; ships can't be physically visited to update firmware |
+| 4 | **Signed OTA + fleet management** sim (A/B partitions, rollback, cert expiry) | H1 | ✅ Done 2026-12-27: HMAC-signed bundles (reusing security.py), A/B slot updater w/ pending-confirm+rollback+power-loss sim, canary-gated fleet rollout (`ota/nautilus_ota/`). Cert-expiry/device-identity UI remains future (needs PKI) |
 | 5 | Physics-based engine sim v2 + hybrid twin (propeller law, fuel/CII estimator) | H1 | Upgrades synthetic data from random-walk to physics; adds EU MRV / FuelEU / IMO CII reporting estimates |
 | 6 | Time-series DB adapter (TimescaleDB/QuestDB) + OpenTelemetry | H1/H2 | SQLite won't scale to fleet data; OTel gives tracing across gateway→backend→frontend |
 | 7 | Offline **LLM maintenance copilot** demo (RAG over manuals, local quantized model) | H1/H2 | Advisory-only diagnostic assistant; must run fully offline on the gateway (no cloud API) |
@@ -25,7 +25,7 @@
 - ✅ **Int8/int16 quantization** of the exported forest (per-feature affine threshold codes + uint8 leaf probs; accuracy/size delta vs FP32 in `edge_metrics.json`) and **distilled MLP → full-int8 TFLite** export. *Plugs into: `ai/edge_model/` (`quantize_edge.py`, `verify_int8.py`, `export_tflite.py`).* Done 2026-12-27.
 - **Zephyr RTOS target** alongside POSIX sim (`native_posix` build in CI, then STM32/ESP32 board support). Modern, secure, multi-vendor vs hand-rolled stubs. *Plugs into: `firmware/targets/`.* Effort: M
 - **Rust safety-adjacent modules** — rewrite protocol parsers (Modbus/CAN frame decode) in Rust: memory-safe parsing of untrusted bus data is the #1 firmware bug class. *Plugs into: `protocols/` as a compiled helper or examples.* Effort: M
-- **OTA update simulation**: signed bundles (reuse `security.py` HMAC manifests), A/B slot sim, version rollback, failed-update recovery tests in the RTOS sim. Effort: S–M
+- ✅ **OTA update simulation**: signed bundles (reuse `security.py` HMAC manifests), A/B slot sim, version rollback, power-loss recovery (`ota/nautilus_ota/`). Done 2026-12-27 (on-device boot-confirm integration remains for the hardware phase).
 - **Watchdog + brownout/power-fail handling** in RTOS sim (24 V marine supplies dip during starter cranking — a real-world edge case). Effort: S
 
 ### Protocols / interoperability
