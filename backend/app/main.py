@@ -12,24 +12,31 @@ from nautilus_gateway import Gateway
 from nautilus_proto import ModbusDevice, build_rtu, VirtualCanBus, CanFrame, MqttBrokerSim
 sys.path.insert(0, str(ROOT/"backend"))
 from app.persistence import get_store
+from app.observability import REGISTRY, get_tracer, init_telemetry, install_observability, record_telemetry_insert, span
+from fastapi.responses import PlainTextResponse
 app = FastAPI(title="NAUTILUS EDGE API", version="0.9.0-sim")
+init_telemetry("nautilus-backend")
 app.add_middleware(CORSMiddleware, allow_origins=["*"], allow_methods=["*"], allow_headers=["*"])
+install_observability(app)
 twin = DigitalTwin()
-gw = Gateway(twin=twin)
+gw = Gateway(twin=twin, tracer=get_tracer("gateway"))
 store = get_store()
 history: list[dict] = []
 EVENTS: list[dict] = []
 def tick():
-    states = gw.poll_once()
-    for s in states:
-        store.insert(s["id"], s)
-        history.append(s)
-        for a in s["alarms"]: EVENTS.append({"ts":time.time(),"device":s["id"],"event":a,"state":s})
-    if len(history)>4000: del history[:2000]
-    if len(EVENTS)>500: del EVENTS[:250]
-    return states
+    with span("twin.tick"):
+        states = gw.poll_once()
+        for s in states:
+            store.insert(s["id"], s); record_telemetry_insert(s["id"])
+            history.append(s)
+            for a in s["alarms"]: EVENTS.append({"ts":time.time(),"device":s["id"],"event":a,"state":s})
+        if len(history)>4000: del history[:2000]
+        if len(EVENTS)>500: del EVENTS[:250]
+        return states
 @app.get("/api/health")
 def health(): return {"status":"ok","phase":"simulation","hardware_validated":False,"ts":time.time()}
+@app.get("/metrics", response_class=PlainTextResponse)
+def metrics(): return REGISTRY.render_prometheus()
 @app.get("/api/overview")
 def overview():
     states=tick()

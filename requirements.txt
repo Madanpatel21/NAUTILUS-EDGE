@@ -11,3 +11,5 @@ skl2onnx
 onnxruntime
 coverage
 pyyaml
+opentelemetry-api
+opentelemetry-sdk

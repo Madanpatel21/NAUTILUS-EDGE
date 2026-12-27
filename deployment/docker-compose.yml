@@ -20,4 +20,18 @@ services:
     build: {context: .., dockerfile: deployment/Dockerfile.frontend}
     ports: ["5173:80"]
     depends_on: [backend]
-volumes: {pgdata: {}}
+  # --- optional time-series stores (Horizon-1 item 6; profile-gated, off by default) ---
+  # Run: docker compose -f deployment/docker-compose.yml --profile tsdb up questdb timescaledb
+  # Then set NAUTILUS_TSDB_URL=questdb://questdb:9000 (or timescale://...@timescaledb:5432/nautilus).
+  questdb:
+    image: questdb/questdb:8.2.1
+    profiles: ["tsdb"]
+    ports: ["9000:9000", "8812:8812"]
+    volumes: ["questdbdata:/var/lib/questdb"]
+  timescaledb:
+    image: timescale/timescaledb:2.17.2-pg16
+    profiles: ["tsdb"]
+    environment: {POSTGRES_USER: nautilus, POSTGRES_PASSWORD: "${DB_PASS:-changeme-local-only}", POSTGRES_DB: nautilus}
+    ports: ["5433:5432"]
+    volumes: ["tsdata:/var/lib/postgresql/data"]
+volumes: {pgdata: {}, questdbdata: {}, tsdata: {}}

@@ -13,7 +13,7 @@
 | 3 | **OPC UA + MQTT Sparkplug B** gateway uplink (Unified Namespace) | H1 | ✅ Done 2026-12-27: Sparkplug B codec+edge node+host (births/deaths/seq/bdSeq, alias resolution) on in-process broker; OPC UA server (asyncua) exposing twin assets, client-read verified. Optional deps (asyncua) not in core requirements |
 | 4 | **Signed OTA + fleet management** sim (A/B partitions, rollback, cert expiry) | H1 | ✅ Done 2026-12-27: HMAC-signed bundles (reusing security.py), A/B slot updater w/ pending-confirm+rollback+power-loss sim, canary-gated fleet rollout (`ota/nautilus_ota/`). Cert-expiry/device-identity UI remains future (needs PKI) |
 | 5 | Physics-based engine sim v2 + hybrid twin (propeller law, fuel/CII estimator) | H1 | ✅ Done 2026-12-27: MVM diesel (turbo lag, λ-derate, PI governor, propeller cubic, thermal ODE, wear/fouling) + CII/CO2 estimator + physics dataset v2 w/ domain randomization; cross-domain experiment (v1→v2 F1 0.769, v2→v2 0.839). Hybrid PINN residual remains future |
-| 6 | Time-series DB adapter (TimescaleDB/QuestDB) + OpenTelemetry | H1/H2 | SQLite won't scale to fleet data; OTel gives tracing across gateway→backend→frontend |
+| 6 | Time-series DB adapter (TimescaleDB/QuestDB) + OpenTelemetry | H1/H2 | ✅ Done 2026-12-27: `backend/app/tsdb.py` QuestDB line-protocol + TimescaleDB hypertable behind the store interface (injectable transports, fake-tested — no live TSDB in sandbox), compose `--profile tsdb` services; OTel HTTP/tick/gateway-poll spans + Prometheus `/metrics`; graceful no-op without OTEL packages |
 | 7 | Offline **LLM maintenance copilot** demo (RAG over manuals, local quantized model) | H1/H2 | Advisory-only diagnostic assistant; must run fully offline on the gateway (no cloud API) |
 | 8 | **Zephyr RTOS `native_posix` + QEMU/Renode ARM emulation in CI** | H2 | First pre-hardware validation: same firmware on emulated STM32 before boards exist |
 
@@ -48,9 +48,9 @@
 - **Federated-learning simulation**: multiple virtual vessels train locally, aggregate model updates at shore — no raw data leaves the ship. Effort: M
 
 ### Backend / gateway / platform
-- **TimescaleDB or QuestDB adapter** behind the existing store interface (SQLite stays default), with retention/downsampling policies. *Plugs into: `backend/persistence.py`.* Effort: M
+- ✅ **TimescaleDB + QuestDB adapters** (`backend/app/tsdb.py`) behind the existing store interface (SQLite stays default): QuestDB line-protocol ingest + REST `/exec` (ranged/`SAMPLE BY` reads), TimescaleDB hypertable + 1-min continuous aggregate + 90-day retention. Selected via `NAUTILUS_TSDB_URL`. *Fake-transport tested; live-server run is a B3-class gate.* Done 2026-12-27.
 - **NATS JetStream or Redpanda** streaming between gateway and backend (local-first, store-and-forward semantics kept). Effort: M
-- **OpenTelemetry** traces/metrics (gateway → backend → frontend) + Prometheus-format `/metrics`. Effort: S–M
+- ✅ **OpenTelemetry** traces/metrics (`backend/app/observability.py`): HTTP middleware spans, `twin.tick` + `gateway.poll` spans (duck-typed tracer on `Gateway`), in-process counters as Prometheus exposition at `GET /metrics`; exporter via `NAUTILUS_OTEL_CONSOLE=1`/injected exporter; no-op-safe if OTEL packages absent. Done 2026-12-27. Frontend span propagation remains future.
 - **Fleet/device management**: provisioning flow, per-device X.509 identity (simulated TPM/secure-element), certificate expiry alerts page. Effort: M
 - **gRPC or tRPC-style typed API** for the frontend (replace ad-hoc JSON) — optional, only if polling pain appears. Effort: M
 
