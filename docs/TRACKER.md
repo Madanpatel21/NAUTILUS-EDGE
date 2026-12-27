@@ -14,6 +14,7 @@ Status key: ✅ done+tested · 🟡 simulated/partial · ⏳ planned · ⛔ lack
 | Real MQTT adapter (paho) | 🟡 code + offline tests; live publish untested w/o broker | B4 |
 | Linux gateway sim | ✅ | SQLite buffering, watchdog kicks |
 | Digital twin | ✅ | 4 assets, wear/alarms/efficiency |
+| Physics engine v2 + CII estimator | ✅ sim | MVM diesel: cubic propeller verified, SFC ~200 g/kWh rated, genset isochronous, wear/fouling faults; attained-CII arithmetic (unrated w/o segment thresholds). Dataset v2 cross-domain: v1→v2 F1 0.769, v2→v2 0.839 (both synthetic) | `twin/nautilus_twin/{physics,cii}.py`, `ai/{nautilus_ai/dataset_v2.py,scripts/eval_v2.py,metrics_v2.json}` |
 | Edge AI (desktop) | ✅ | metrics.json (synthetic) |
 | Edge export: C inference | ✅ | parity 100% (n=500), 0.322 µs/sample host x86 |
 | Edge export: ONNX | ✅ | parity 100%, 68,966 bytes |
@@ -32,7 +33,7 @@ Status key: ✅ done+tested · 🟡 simulated/partial · ⏳ planned · ⛔ lack
 | Benchmarks | ✅ measured | docs/benchmarks.json |
 | GitHub remote push | ⛔ needs maintainer credentials | B9 |
 
-| Roadmap H1/H2/H3 proposals | ⏳ planned (nothing implemented yet) | physics twin v2, TSDB/OTel, offline LLM copilot demo, Zephyr/QEMU CI, IACS E26/E27 mapping — see `docs/ROADMAP.md` |
+| Roadmap H1/H2/H3 proposals | ⏳ planned (nothing implemented yet) | TSDB/OTel, offline LLM copilot demo, Zephyr/QEMU CI, IACS E26/E27 mapping — see `docs/ROADMAP.md` |
 
 ## Release status
 v0.9.0-sim: **software-complete simulation release**. Not hardware-validated. See ACCEPTANCE_REPORT.

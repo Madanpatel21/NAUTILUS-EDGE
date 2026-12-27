@@ -12,7 +12,7 @@
 | 2 | Marine protocol pack: **SAE J1939 + NMEA 2000** simulators | H1 | ✅ Done 2026-12-27: J1939 (EEC1/EEC2, EFL/P1, DM1-over-BAM, address claim/request/ACK, TP reassembly) + NMEA 2000 (engine rapid/static fast-packet, COG/SOG, GNSS, system time) + NMEA 0183 (GGA/RMC); twin bridge maps asset state↔bus, fault→DM1. 15 new tests |
 | 3 | **OPC UA + MQTT Sparkplug B** gateway uplink (Unified Namespace) | H1 | ✅ Done 2026-12-27: Sparkplug B codec+edge node+host (births/deaths/seq/bdSeq, alias resolution) on in-process broker; OPC UA server (asyncua) exposing twin assets, client-read verified. Optional deps (asyncua) not in core requirements |
 | 4 | **Signed OTA + fleet management** sim (A/B partitions, rollback, cert expiry) | H1 | ✅ Done 2026-12-27: HMAC-signed bundles (reusing security.py), A/B slot updater w/ pending-confirm+rollback+power-loss sim, canary-gated fleet rollout (`ota/nautilus_ota/`). Cert-expiry/device-identity UI remains future (needs PKI) |
-| 5 | Physics-based engine sim v2 + hybrid twin (propeller law, fuel/CII estimator) | H1 | Upgrades synthetic data from random-walk to physics; adds EU MRV / FuelEU / IMO CII reporting estimates |
+| 5 | Physics-based engine sim v2 + hybrid twin (propeller law, fuel/CII estimator) | H1 | ✅ Done 2026-12-27: MVM diesel (turbo lag, λ-derate, PI governor, propeller cubic, thermal ODE, wear/fouling) + CII/CO2 estimator + physics dataset v2 w/ domain randomization; cross-domain experiment (v1→v2 F1 0.769, v2→v2 0.839). Hybrid PINN residual remains future |
 | 6 | Time-series DB adapter (TimescaleDB/QuestDB) + OpenTelemetry | H1/H2 | SQLite won't scale to fleet data; OTel gives tracing across gateway→backend→frontend |
 | 7 | Offline **LLM maintenance copilot** demo (RAG over manuals, local quantized model) | H1/H2 | Advisory-only diagnostic assistant; must run fully offline on the gateway (no cloud API) |
 | 8 | **Zephyr RTOS `native_posix` + QEMU/Renode ARM emulation in CI** | H2 | First pre-hardware validation: same firmware on emulated STM32 before boards exist |
@@ -35,7 +35,7 @@
 - **Modbus TCP + OPC UA PubSub** variants next to existing Modbus RTU sim. Effort: S
 
 ### Digital twin / data
-- **Physics-based engine model v2**: mean-value diesel model + propeller cubic law (P ∝ n³) replacing the current random-walk synthetic generator; domain-randomized training data. *Plugs into: `twin/` + `ai/train.py`.* Effort: M–L
+- ✅ **Physics-based engine model v2**: mean-value diesel + propeller cubic law in `twin/nautilus_twin/physics.py` (v1 Asset retained for compatibility); domain-randomized v2 dataset + cross-domain eval (`ai/nautilus_ai/dataset_v2.py`, `ai/scripts/eval_v2.py`, `ai/metrics_v2.json`). Done 2026-12-27. PINN/hybrid residual twin is H3 watchlist.
 - **ISO 23247-conformant twin entities** + **Asset Administration Shell (AAS)** JSON export per asset — the emerging interchange standard for twins. Effort: S
 - **Hybrid twin**: first-principles model + ML residual correction (physics-informed), with uncertainty bands (conformal prediction) instead of point estimates. Effort: M
 - **VDR-style data recorder**: tamper-evident ring-buffer "black box" export (voyage/maintenance forensics). Effort: S
