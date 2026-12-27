@@ -21,6 +21,7 @@ Status key: ✅ done+tested · 🟡 simulated/partial · ⏳ planned · ⛔ lack
 | Security RBAC/signing/audit | ✅ (simulation-grade crypto) | pytest incl. tamper test |
 | Docker deployment | 🟡 YAML validated; run blocked (no daemon) | B2 |
 | KiCad PCB | 🟡 design package drafted; layout gated | B5 |
+| Circuit schematic web page | ✅ SVG, pin-derived Manhattan routing, net/trunk highlighting, section views, screenshot-verified | frontend `circuit` page, `lib/schematic.ts` |
 | PCB 3D web viewer | ✅ interactive (Three.js): orbit/zoom/click-select, exploded slider, X-ray, section filters; screenshot-verified (docs/pcb-3d-*.png) | frontend `pcb3d` page, `lib/pcbModel.ts` |
 | CI (GitHub Actions) | ✅ workflow committed | `.github/workflows/ci.yml` |
 | Coverage | ✅ measured 86.2% weighted source | docs/coverage.json |

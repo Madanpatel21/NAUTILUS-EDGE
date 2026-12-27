@@ -8,3 +8,12 @@ orbit/zoom, exploded view, X-ray board, per-component focus from the BOM, and sc
 `docs/pcb-3d-view.png` / `docs/pcb-3d-exploded.png` / `docs/pcb-3d-orbit.png`.
 It is a representative visualization of the BOM/pin-map above — geometry only, **not** a KiCad
 layout and not fabrication data. The ERC→layout→DRC→Gerber gate above still applies unchanged.
+
+## Circuit schematic web version (added)
+An interactive schematic of the same board is in the frontend as **Circuit Schematic**
+(`frontend/src/lib/schematic.ts` + `frontend/src/pages/circuit.tsx`): pin-accurate auto-routed nets,
++24V→5V→3.3V power chain, I2C sensor bus with pull-ups, CAN FD / RS-485, ESP32, USB-UART/SWD debug.
+Click any block or wire to highlight its nets; section zoom presets (Power/Core/Comms/Sensors) included.
+Screenshots: `docs/circuit-view.png`, `docs/circuit-core.png`, `docs/circuit-selected.png`.
+Like the 3D viewer, this is a design-review concept generated from the BOM/pin-map — not a KiCad
+schematic export or fabrication netlist. The ERC gate above still applies.

@@ -58,3 +58,15 @@ input,select{background:var(--panel2);border:1px solid var(--line);border-radius
 .pcb-item.sel{border-color:var(--cyan);color:var(--txt);background:rgba(34,211,238,.10)}
 .dot{display:inline-block;width:9px;height:9px;border-radius:50%;flex:0 0 9px}
 @media(max-width:1100px){.pcb-layout{grid-template-columns:1fr}.pcb-viewer{height:520px}}
+
+/* Circuit schematic */
+.schem-wrap{border:1px solid var(--line);border-radius:18px;overflow:hidden;background:#081120}
+[data-theme="light"] .schem-wrap{background:#0b1626}
+.schem{width:100%;height:auto;display:block;cursor:grab;touch-action:none}
+.schem text{user-select:none}
+.sch-ref{font:700 15px ui-monospace,Menlo,monospace}
+.sch-name{font:600 13px ui-monospace,Menlo,monospace;fill:#dbe7f5}
+.sch-pin{font:600 10.5px ui-monospace,Menlo,monospace;fill:#93a7bf}
+.sch-netlabel{font:700 11px ui-monospace,Menlo,monospace}
+.sch-tag{font:700 10.5px ui-monospace,Menlo,monospace}
+.sch-title{font:700 13px ui-monospace,Menlo,monospace;fill:#5b7290;letter-spacing:.08em}
