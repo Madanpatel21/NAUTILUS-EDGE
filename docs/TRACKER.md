@@ -14,7 +14,7 @@ Status key: ✅ done+tested · 🟡 simulated/partial · ⏳ planned · ⛔ lack
 | Edge AI (desktop) | ✅ | metrics.json (synthetic) |
 | Edge export: C inference | ✅ | parity 100% (n=500), 0.322 µs/sample host x86 |
 | Edge export: ONNX | ✅ | parity 100%, 68,966 bytes |
-| Int8 quantization | ⏳ | documented next step in ai/edge_model |
+| Int8 quantization | ✅ | int8 forest 9,330 B est flash (float32 29,856 B), F1 0.9706 vs 0.9707, 99.78% agree; int16 11,196 B identical F1; C-vs-sim maxdiff 1e-06; distilled MLP int8 TFLite 4,576 B (agree 100% n=500). MCU latency/RAM TBD on board (B6). `ai/edge_model/quantize_edge.py`+`verify_int8.py`+`export_tflite.py` |
 | Backend FastAPI | ✅ | TestClient + live curl |
 | Persistence SQLite→Postgres | 🟡 SQLite ✅ tested; Postgres ⛔ no server | B3 |
 | Frontend 14 pages | ✅ | production build clean |
@@ -29,7 +29,7 @@ Status key: ✅ done+tested · 🟡 simulated/partial · ⏳ planned · ⛔ lack
 | Benchmarks | ✅ measured | docs/benchmarks.json |
 | GitHub remote push | ⛔ needs maintainer credentials | B9 |
 
-| Roadmap H1/H2/H3 proposals | ⏳ planned (nothing implemented yet) | Int8 quant, J1939/NMEA 2000, OPC UA + Sparkplug B, signed OTA sim, physics twin v2, TSDB/OTel, offline LLM copilot demo, Zephyr/QEMU CI, IACS E26/E27 mapping — see `docs/ROADMAP.md` |
+| Roadmap H1/H2/H3 proposals | ⏳ planned (nothing implemented yet) | J1939/NMEA 2000, OPC UA + Sparkplug B, signed OTA sim, physics twin v2, TSDB/OTel, offline LLM copilot demo, Zephyr/QEMU CI, IACS E26/E27 mapping — see `docs/ROADMAP.md` |
 
 ## Release status
 v0.9.0-sim: **software-complete simulation release**. Not hardware-validated. See ACCEPTANCE_REPORT.

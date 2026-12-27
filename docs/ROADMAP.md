@@ -1,6 +1,6 @@
 # NAUTILUS EDGE — Roadmap: updated implementations & future technologies
 
-> **Status: proposals only.** Nothing in this document is implemented yet unless it says ✅.
+> **Status: proposals, except where marked ✅.** Item 1 below is implemented (see `ai/edge_model/`).
 > All items remain **advisory monitoring/diagnostics only** — no autonomous machinery control.
 > Everything in Horizon 1 is buildable today in the existing simulation stack (no hardware needed).
 
@@ -8,7 +8,7 @@
 
 | # | Item | Horizon | Why first |
 |---|------|---------|-----------|
-| 1 | Int8 quantization of the edge forest (+ TFLite Micro export option) | H1 | Already tracked ⏳ — finishes the TinyML story; forest is 1,866 nodes today, too big for small MCUs |
+| 1 | Int8 quantization of the edge forest (+ TFLite Micro export option) | H1 | ✅ Done 2026-12-27: int8 forest 9,330 B est. flash (vs 29,856 B float32), F1 0.9706 vs 0.9707; int16 variant identical F1/100% agreement; distilled MLP → int8 `.tflite` 4,576 B. MCU latency/RAM still TBD on target (B6) |
 | 2 | Marine protocol pack: **SAE J1939 + NMEA 2000** simulators | H1 | Real marine engines speak J1939/NMEA 2000, not generic CAN — this makes the twin credible to a marine engineer |
 | 3 | **OPC UA + MQTT Sparkplug B** gateway uplink (Unified Namespace) | H1 | The modern plant/fleet integration standard; replaces ad-hoc MQTT topics with payloads + birth/death certificates |
 | 4 | **Signed OTA + fleet management** sim (A/B partitions, rollback, cert expiry) | H1 | Pairs with the existing HMAC/security module; ships can't be physically visited to update firmware |
@@ -22,7 +22,7 @@
 ## Horizon 1 — Updated implementations (buildable now, simulation-first)
 
 ### Firmware / edge platform
-- **Int8 quantization** of the exported forest (per-tree weight quantization, accuracy-delta report vs FP32 parity). *Plugs into: `edge_model/` exporters.* Effort: S
+- ✅ **Int8/int16 quantization** of the exported forest (per-feature affine threshold codes + uint8 leaf probs; accuracy/size delta vs FP32 in `edge_metrics.json`) and **distilled MLP → full-int8 TFLite** export. *Plugs into: `ai/edge_model/` (`quantize_edge.py`, `verify_int8.py`, `export_tflite.py`).* Done 2026-12-27.
 - **Zephyr RTOS target** alongside POSIX sim (`native_posix` build in CI, then STM32/ESP32 board support). Modern, secure, multi-vendor vs hand-rolled stubs. *Plugs into: `firmware/targets/`.* Effort: M
 - **Rust safety-adjacent modules** — rewrite protocol parsers (Modbus/CAN frame decode) in Rust: memory-safe parsing of untrusted bus data is the #1 firmware bug class. *Plugs into: `protocols/` as a compiled helper or examples.* Effort: M
 - **OTA update simulation**: signed bundles (reuse `security.py` HMAC manifests), A/B slot sim, version rollback, failed-update recovery tests in the RTOS sim. Effort: S–M

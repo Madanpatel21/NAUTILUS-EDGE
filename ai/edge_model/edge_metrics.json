@@ -23,7 +23,7 @@
     "max_prob_diff": 1e-06
   },
   "c_host_latency": {
-    "us_per_sample_x86_measured": 0.359,
+    "us_per_sample_x86_measured": 0.321,
     "n_bench": 100000,
     "note": "host x86 -O2; MCU latency TBD on target (FPU dependent)"
   },
@@ -34,5 +34,136 @@
     "max_prob_diff": 0.0,
     "bytes": 68966
   },
-  "quantization": "float32 thresholds (6dp). int8/fixed-point quantization NOT yet done \u2014 next step."
+  "quantization": "int8 (uint8 thresholds+probs, 9330B est. flash): F1 0.9706 vs float32 0.9707, class agreement 0.9978. int16 (11196B): F1 0.9707, agreement 1.0. C inference verified by verify_int8.py; MCU latency/RAM TBD on target hardware.",
+  "int8": {
+    "int8": {
+      "metrics": {
+        "precision": 1.0,
+        "recall": 0.943,
+        "f1": 0.9706
+      },
+      "class_agreement_vs_float": 0.9978,
+      "max_prob_diff_vs_float": 0.3157,
+      "mean_abs_prob_diff_vs_float": 0.003919,
+      "header_file": "edge_forest_int8.h",
+      "header_bytes": 48391,
+      "total_nodes": 1866,
+      "est_flash_bytes": 9330,
+      "node_bytes": 5,
+      "threshold_levels": 255,
+      "features": [
+        "temperature_c",
+        "vibration_mm_s",
+        "rpm",
+        "pressure_bar",
+        "current_a",
+        "voltage_v",
+        "fuel_lph",
+        "flow_lpm"
+      ]
+    },
+    "int16": {
+      "metrics": {
+        "precision": 0.9978,
+        "recall": 0.945,
+        "f1": 0.9707
+      },
+      "class_agreement_vs_float": 1.0,
+      "max_prob_diff_vs_float": 0.0251,
+      "mean_abs_prob_diff_vs_float": 0.00016,
+      "header_file": "edge_forest_int16.h",
+      "header_bytes": 50585,
+      "total_nodes": 1866,
+      "est_flash_bytes": 11196,
+      "node_bytes": 6,
+      "threshold_levels": 65535,
+      "features": [
+        "temperature_c",
+        "vibration_mm_s",
+        "rpm",
+        "pressure_bar",
+        "current_a",
+        "voltage_v",
+        "fuel_lph",
+        "flow_lpm"
+      ]
+    },
+    "c_verification": {
+      "int8": {
+        "n": 500,
+        "c_vs_python_sim_max_prob_diff": 1e-06,
+        "c_vs_float_class_agreement": 1.0,
+        "c_precision": 1.0,
+        "c_recall": 0.9556,
+        "c_f1": 0.9773,
+        "host_us_per_sample_x86": 0.281,
+        "note": "host x86 -O2; MCU latency/RAM TBD on target"
+      },
+      "int16": {
+        "n": 500,
+        "c_vs_python_sim_max_prob_diff": 1e-06,
+        "c_vs_float_class_agreement": 1.0,
+        "c_precision": 1.0,
+        "c_recall": 0.9556,
+        "c_f1": 0.9773,
+        "host_us_per_sample_x86": 0.301,
+        "note": "host x86 -O2; MCU latency/RAM TBD on target"
+      }
+    },
+    "float32_reference": {
+      "metrics": {
+        "precision": 0.9978,
+        "recall": 0.945,
+        "f1": 0.9707
+      },
+      "est_flash_bytes": 29856,
+      "header_bytes": 64895
+    },
+    "summary": "int8 (uint8 thresholds+probs, 9330B est. flash): F1 0.9706 vs float32 0.9707, class agreement 0.9978. int16 (11196B): F1 0.9707, agreement 1.0. C inference verified by verify_int8.py; MCU latency/RAM TBD on target hardware.",
+    "host_latency_note": "host x86 -O2 measurements only; MCU latency TBD on target hardware (ARM FPU/MPU dependent)"
+  },
+  "tflite": {
+    "file": "edge_mlp_int8.tflite",
+    "bytes": 4576,
+    "model": "distilled MLP 8->32->16->1 (relu, sigmoid), full-int8 post-training quantization",
+    "input_preprocessing": {
+      "mu": [
+        86.86008,
+        3.25705,
+        1400.461865,
+        5.377516,
+        38.942539,
+        22.391989,
+        13.787235,
+        90.961507
+      ],
+      "sd": [
+        10.952937,
+        2.091826,
+        256.740166,
+        0.55137,
+        10.105335,
+        0.731403,
+        6.599396,
+        17.439061
+      ],
+      "note": "caller standardizes raw features with train mu/sd before int8 input quantization (raw mixed-scale features cannot share one int8 tensor scale)"
+    },
+    "ops_note": "FULLY_CONNECTED/RELU-class ops only - TFLite Micro compatible in principle; on-target TFLM build/memory TBD (no board)",
+    "float_metrics_on_test1800": {
+      "precision": 0.9978,
+      "recall": 0.9409,
+      "f1": 0.9686
+    },
+    "float_class_agreement_vs_forest": 0.9978,
+    "int8_metrics_on_test500": {
+      "precision": 1.0,
+      "recall": 0.9556,
+      "f1": 0.9773
+    },
+    "int8_class_agreement_vs_float_mlp_500": 1.0,
+    "int8_class_agreement_vs_forest_500": 1.0,
+    "distinct_from_forest": true,
+    "tensorflow_version": "2.22.1"
+  }
 }

@@ -23,7 +23,7 @@ def main():
                   "max_prob_diff":round(float(np.max(np.abs(cp-pp))),6)}
     m["c_host_latency"]={"us_per_sample_x86_measured":us,"n_bench":100000,
                         "note":"host x86 -O2; MCU latency TBD on target (FPU dependent)"}
-    m["quantization"]="float32 thresholds (6dp). int8/fixed-point quantization NOT yet done — next step."
+    m["quantization"]=m.get("int8",{}).get("summary","float32 thresholds (6dp). int8/fixed-point quantization NOT yet done — next step.")
     (here/"edge_metrics.json").write_text(json.dumps(m,indent=2))
     print(json.dumps({"c_parity":m["c_parity"],"c_host_latency":m["c_host_latency"]},indent=2))
 if __name__=="__main__": main()

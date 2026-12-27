@@ -1,6 +1,6 @@
 """Export a compact RandomForest to a self-contained C header (float32 thresholds).
 This is the credible first step toward TinyML deployment: same trees, portable C,
-no runtime deps. Int8/fixed-point quantization is the documented next step."""
+no runtime deps. Int8/int16 quantization lives in quantize_edge.py (run after verify_parity/export_onnx)."""
 import json, sys, time
 from pathlib import Path
 import numpy as np
@@ -63,7 +63,7 @@ def main():
     if _existing.exists():
         try:
             _old=json.loads(_existing.read_text())
-            for _k in ("c_parity","c_host_latency","onnx","quantization"):
+            for _k in ("c_parity","c_host_latency","onnx","quantization","int8","tflite"):
                 if _k in _old: metrics[_k]=_old[_k]
         except Exception: pass
     (here/"edge_metrics.json").write_text(json.dumps(metrics,indent=2))
