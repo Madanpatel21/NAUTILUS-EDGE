@@ -87,7 +87,7 @@ Or run everything headless: `./scripts/run_all.sh`.
 Sequential Horizon-1 items 1–8 are implemented (int8 quantization → marine protocols → OPC UA/Sparkplug → OTA → physics twin + CII → TSDB/OTel → offline copilot → Zephyr/QEMU CI). Next: STM32H7/ESP32-S3 HAL bring-up → KiCad layout + ERC/DRC gate → bench validation vs. the same test vectors used here → field pilot on one auxiliary motor before any propulsion-adjacent deployment. Full plan: [`docs/ROADMAP.md`](docs/ROADMAP.md); live status: [`docs/TRACKER.md`](docs/TRACKER.md); blockers: [`docs/BLOCKERS.md`](docs/BLOCKERS.md).
 
 ## Companion cloud app — SENTRIX (Salesforce)
-NAUTILUS EDGE is the device/edge side of one integrated system. Its cloud counterpart **SENTRIX** (Salesforce-native asset/service platform: Platform Events telemetry ingestion, threshold-based health scoring, automated work orders/SLA) lives in a separate repo: https://github.com/Madanpatel/SENTRIX — edge-detected faults become tracked Salesforce service actions.
+NAUTILUS EDGE is the device/edge side of one integrated system. Its cloud counterpart **SENTRIX** (Salesforce-native asset/service platform: Platform Events telemetry ingestion, threshold-based health scoring, automated work orders/SLA) lives in a separate repo: https:https://github.com/Madanpatel21/Sentrix.git — edge-detected faults become tracked Salesforce service actions.
 
 ## Contributing / license
 Issues and PRs welcome (see `.github/` templates in roadmap). MIT — see `LICENSE`. No secrets belong in this repo, ever.
