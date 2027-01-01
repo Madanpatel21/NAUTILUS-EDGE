@@ -13,23 +13,26 @@ A working, tested vertical slice — **sensor physics → firmware health scorin
 
 | Module | Implementation | Evidence |
 |---|---|---|
-| Firmware core (C11) | Virtual sensors, filters, commissioning-frozen baseline, z-score + ISO-anchored thresholds, ring diagnostics | `firmware/`, CTest 13/13, ASan+UBSan clean |
+| Firmware core (C11) | Virtual sensors, filters, commissioning-frozen baseline, z-score + ISO-anchored thresholds, ring diagnostics | `firmware/`, CTest 3/3 suites, ASan+UBSan clean |
 | HAL | Function-pointer vtable; POSIX impl; STM32/ESP32 porting guides | `firmware/include/nautilus_hal.h` |
 | RTOS model + POSIX sim | Task pipeline (acquire→process→comms) + supervisor that catches a stalled task — CTest-verified fault injection | `firmware/rtos_sim/`, `docs/rtos_task_model.md` |
 | Linux gateway | Registry, polling, SQLite store-and-forward, watchdog kicks | `gateway/` |
-| Protocols | Modbus RTU/TCP (CRC16), CAN arbitration, UART/SPI/I2C emulators, MQTT broker sim | `protocols/`, pytest |
-| Digital twin | Engine/motor/pump/propulsion with wear, fault injection, labelled efficiency estimates | `twin/` |
-| Edge AI | Synthetic 6k dataset, RandomForest + IsolationForest, PSI drift; compact forest exported to **standalone C (100% parity)** and **ONNX (100% parity)** | `ai/metrics.json`, `ai/edge_model/` |
-| Backend | FastAPI: overview, twin injection, history/events, devices, AI metrics, protocol self-test, DB stats; SQLite default / Postgres-ready | `backend/`, `deployment/` (Docker stack) |
+| Protocols | Modbus RTU/TCP (CRC16), CAN arbitration, UART/SPI/I2C emulators, MQTT broker sim, **SAE J1939** (EEC1/EEC2, DM1-over-BAM, TP), **NMEA 2000/0183** (fast-packet, GNSS), **Sparkplug B** codec/node/host, **OPC UA** server (asyncua) | `protocols/`, pytest |
+| Digital twin | Engine/motor/pump/propulsion with wear, fault injection, labelled efficiency estimates; **physics-based diesel v2** (turbo lag, PI governor, propeller cubic law, thermal ODE) + **IMO attained-CII estimator** | `twin/`, pytest |
+| Edge AI | Synthetic 6k dataset, RandomForest + IsolationForest, PSI drift; compact forest exported to **standalone C (100% parity)** and **ONNX (100% parity)**; **int8/int16 quantization** (int8: 9,330 B est. flash, F1 0.9706) + distilled full-int8 **TFLite** model (4,576 B); physics dataset v2 cross-domain eval | `ai/metrics.json`, `ai/edge_model/` |
+| Backend | FastAPI: overview, twin injection, history/events, devices, AI metrics, protocol self-test, DB stats, **copilot API**; SQLite default, Postgres + **QuestDB/TimescaleDB adapters** behind one store interface; **OpenTelemetry spans + Prometheus `/metrics`** | `backend/`, `deployment/` (Docker stack) |
 | Frontend | React + TypeScript, **14 pages**, live twin, fault injection, reports download, RBAC demo, theme | `frontend/` |
 | Security | RBAC, audit log, HMAC-signed manifests, device identity sim, threat model | `security/` |
+| Signed OTA + fleet sim | HMAC bundles (sha256-pinned), A/B slots, boot-confirm rollback, power-loss recovery, canary-gated rollout | `ota/` |
+| Offline copilot | BM25 RAG over manuals grounded in live twin state — citations, abstention, control-request refusal; optional local GGUF via llama.cpp | `copilot/` |
+| Zephyr RTOS app | Same C core as Zephyr threads (msgq/atomics/supervisor); built & run on `native_posix_64`, QEMU Cortex-M3 in CI (Zephyr v3.7.0 LTS, `west.yml`) | `firmware/zephyr/`, `.github/workflows/zephyr.yml` |
 | Hardware package | BOM, pin mapping (draft), power architecture, KiCad gate + bring-up checklist; **interactive 3D PCB web viewer** (orbit/exploded/X-ray, click-to-inspect) + **interactive circuit schematic** (pin-accurate nets, click-to-trace) | `hardware/`, frontend page “PCB 3D Design” |
 
 ### Capability truth table
-- ✅ **Implemented & tested (simulation):** everything above.
-- 🟡 **Simulated:** CAN FD payloads/bit-timing, MQTT/TLS uplink, OTA signing, sensor physics.
-- ⏳ **Planned:** on-target STM32/ESP32 HALs, TinyML int8 quantization + MCU latency, PostgreSQL, KiCad layout/3D.
-- ⛔ **Not claimed:** physical validation, real-world predictive accuracy, electrical compatibility of the draft PCB design.
+- ✅ **Implemented & tested (simulation):** everything above, incl. marine protocols (J1939/NMEA 2000), Sparkplug B + OPC UA, physics twin v2 + CII, int8/int16 edge quantization + TFLite, signed OTA sim, TSDB adapters (fake-transport tested), offline copilot, Zephyr app.
+- 🟡 **Simulated / CI-side:** QEMU Cortex-M3 Zephyr run (workflow-defined; first CI run pending), live QuestDB/TimescaleDB servers, MQTT/TLS uplink.
+- ⏳ **Planned:** on-target STM32/ESP32 HALs + measured MCU latency/RAM, KiCad layout → ERC/DRC → fab, bench/HIL validation (see `docs/ROADMAP.md`, `docs/BLOCKERS.md`).
+- ⛔ **Not claimed:** physical validation, real-world predictive accuracy (all datasets synthetic), production deployment, electrical compatibility of the draft PCB design.
 
 ## Architecture
 ```mermaid
@@ -54,8 +57,8 @@ ctest --test-dir firmware/build --output-on-failure
 
 # 2) Python stack + tests (protocols, twin, gateway, AI, API, security)
 pip install -r requirements.txt
-PYTHONPATH=protocols:twin:gateway:ai:backend:security \
-  python3 -m pytest protocols/tests twin/tests ai/tests gateway/tests backend/tests security/test_security.py -q
+PYTHONPATH=protocols:twin:gateway:ai:backend:security:copilot:ota \
+  python3 -m pytest protocols/tests twin/tests ai/tests gateway/tests backend/tests security/test_security.py ota/tests copilot/tests -q
 
 # 3) Train the Edge-AI model (regenerates ai/metrics.json + model.joblib)
 PYTHONPATH=protocols:twin:gateway:ai python3 ai/scripts/train.py
@@ -75,13 +78,16 @@ Or run everything headless: `./scripts/run_all.sh`.
 6. **Settings** → lower the vibration threshold and watch alarms react instantly.
 
 ## Measured results (this build, this machine — see ACCEPTANCE_REPORT)
-- C tests: **3/3 CTest suites** (core 13/13 checks + RTOS normal/stall supervision; ASan+UBSan clean) · Python: **24 passed**, 86.2% weighted source coverage · Frontend: production build clean.
+- C tests: **3/3 CTest suites** (core checks + RTOS normal/stall supervision; ASan+UBSan clean) · Python: **84 passed** · Frontend: production build clean.
 - Edge export: C inference parity **100%**, ONNX parity **100%** (host-measured latency ~0.32 µs/sample on x86 — MCU TBD).
 - Edge AI (synthetic, 1,800-sample holdout): precision **0.9979**, recall **0.9756**, F1 **0.9866**, FPR **0.0008** — *synthetic data; not real-world accuracy.*
 - Throughput: C sim ≈ **615k steps/s**; gateway ≈ **24k samples/s** (in-memory SQLite, localhost).
 
 ## Roadmap
-STM32H7/ESP32-S3 HAL bring-up → quantized TinyML + on-MCU latency → TLS MQTT + X.509 identity → KiCad layout + ERC/DRC gate → bench validation vs. the same test vectors used here → field pilot on one auxiliary motor before any propulsion-adjacent deployment.
+Sequential Horizon-1 items 1–8 are implemented (int8 quantization → marine protocols → OPC UA/Sparkplug → OTA → physics twin + CII → TSDB/OTel → offline copilot → Zephyr/QEMU CI). Next: STM32H7/ESP32-S3 HAL bring-up → KiCad layout + ERC/DRC gate → bench validation vs. the same test vectors used here → field pilot on one auxiliary motor before any propulsion-adjacent deployment. Full plan: [`docs/ROADMAP.md`](docs/ROADMAP.md); live status: [`docs/TRACKER.md`](docs/TRACKER.md); blockers: [`docs/BLOCKERS.md`](docs/BLOCKERS.md).
+
+## Companion cloud app — SENTRIX (Salesforce)
+NAUTILUS EDGE is the device/edge side of one integrated system. Its cloud counterpart **SENTRIX** (Salesforce-native asset/service platform: Platform Events telemetry ingestion, threshold-based health scoring, automated work orders/SLA) lives in a separate repo: https://github.com/Madanpatel/SENTRIX — edge-detected faults become tracked Salesforce service actions.
 
 ## Contributing / license
 Issues and PRs welcome (see `.github/` templates in roadmap). MIT — see `LICENSE`. No secrets belong in this repo, ever.
