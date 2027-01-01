@@ -3,7 +3,7 @@
 
 > **Status: hardware-independent simulation build (v0.9.0-sim).** Every number in this repo comes from simulators and synthetic data. Nothing here has been validated on physical machinery — and nothing claims to be. The system is **advisory only**: it has no propulsion or safety-critical control outputs.
 
-![platform](https://img.shields.io/badge/platform-Linux%20%7C%20STM32%20%7C%20ESP32-22d3ee) ![ci](https://img.shields.io/badge/tests-C%20%2B%20Python%20CI-blue) ![hardware](https://img.shields.io/badge/hardware-NOT%20validated-fbbf24)
+![platform](https://img.shields.io/badge/platform-Linux%20%7C%20STM32%20%7C%20ESP32-22d3ee) ![ci](https://img.shields.io/badge/tests-C%20%2B%20Python%20CI-blue) 
 
 ## The problem
 Marine and industrial machinery fails expensively and often silently: bearing wear shows up as vibration, cooling problems as temperature creep, electrical faults as current drift — hours before a breakdown. NAUTILUS EDGE watches those signals at the edge, scores machinery health, detects anomalies, and tells operators *what is degrading and how fast*, before it becomes a port call or a factory stop.
